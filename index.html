@@ -8,7 +8,7 @@
 <title>Per te, Bimba · Para ti</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="album.css?v=20261123r2">
+<link rel="stylesheet" href="album.css?v=20261203">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -36,7 +36,7 @@
 
   <section id="s-intro" lang="es">
     <h1 class="nomi serif" id="nomi"></h1>
-    <div class="polaroid"><div class="foto" id="foto"></div><div class="did serif">nuestra primera foto</div></div>
+    <div class="polaroid"><div class="foto" id="foto"></div><div class="did serif">un momento nuestro</div></div>
     <div class="contatore">
       <div class="serif">Juntos desde hace</div>
       <div class="grande serif" id="durata"></div>
@@ -122,6 +122,28 @@
       <h2 class="serif" id="quiz-domanda"></h2>
       <div class="opzioni" id="opzioni"></div>
       <div class="quiz-esito" id="quiz-esito" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="s-giochi" lang="it">
+    <div class="carta giochi-coppia">
+      <h2 class="serif">Un piccolo gioco, noi due</h2>
+      <p>Un cuore da ritrovare, una domanda da farci. Senza fretta.</p>
+      <div class="memory-titolo"><h3 class="serif">Trova la tua metà</h3><button class="btn pic" id="memory-nuovo" type="button">Mescola le carte</button></div>
+      <p id="memory-stato" role="status">Trova le 6 coppie.</p>
+      <div id="memory-carte" class="memory-carte" aria-label="Carte da abbinare"></div>
+      <div class="domanda-insieme" lang="es">
+        <h3 class="serif">Una pregunta para los dos</h3>
+        <p>Responded por turnos. No hay respuestas correctas, solo ganas de escucharos.</p>
+        <p id="domanda-coppia" class="serif" aria-live="polite">¿Qué pequeña cosa te hace sentir querido?</p>
+        <button id="domanda-altra" class="btn" type="button">Otra pregunta</button>
+      </div>
+      <div class="data-cuore">
+        <h3 class="serif">La data del nostro inizio</h3>
+        <p>Tre numeri, un piccolo capitolo da aprire.</p>
+        <form id="data-gioco"><label>Giorno<input id="data-giorno" type="number" min="1" max="31" required inputmode="numeric"></label><label>Mese<input id="data-mese" type="number" min="1" max="12" required inputmode="numeric"></label><label>Anno<input id="data-anno" type="number" min="2000" max="2100" required inputmode="numeric"></label><button class="btn" type="submit">Apri il ricordo</button></form>
+        <p id="data-esito" role="status"></p>
+      </div>
     </div>
   </section>
 
@@ -482,5 +504,6 @@ function coriandoli(n) {
 })();
 </script>
 
+<script src="giochi.js?v=20261203"></script>
 </body>
 </html>

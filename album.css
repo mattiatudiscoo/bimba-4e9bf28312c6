@@ -115,3 +115,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media(max-width:350px){main{padding:0 16px 40px}.album-nav{padding-inline:16px}.copertina h2{font-size:clamp(50px,17.5vw,62px)}.vale{gap:10px;padding:14px}.vale .tx span{font-size:21px}.btn.pic{padding-inline:10px}.lettera{width:220px}.copertina .velo{padding:30px 22px}}
 @media(max-height:700px){#busta{gap:12px}#busta h1{font-size:56px}.lettera{margin:8px 0;width:210px;height:140px}.gate svg{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.coriandolo{display:none}}
+.giochi-coppia>p{max-width:48ch;color:var(--tenue)}
+.giochi-coppia h3{font-size:29px;line-height:1.2;color:var(--rosa-s)}
+.memory-titolo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
+.memory-carte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 34px;max-width:560px}
+.memory-carta{aspect-ratio:4/5;min-height:64px;border:1px solid #dac2d1;border-radius:8px;background:#243953;color:#fff4f8;font:500 17px 'Cormorant Garamond',Georgia,serif;cursor:pointer;transition:background .15s,transform .15s}
+.memory-carta.scoperta{background:#fff7fa;color:#4f263b;font-size:30px;transform:translateY(-2px)}
+.memory-carta.trovata{background:#e8d5df;border-color:#956781;opacity:1;cursor:default}
+.memory-carta:focus-visible,.data-cuore input:focus-visible{outline:3px solid #83566f;outline-offset:3px}
+.domanda-insieme{border-top:1px solid var(--sabbia);border-bottom:1px solid var(--sabbia);padding:28px 0;margin:20px 0 30px}
+#domanda-coppia{font-size:31px;line-height:1.25;color:var(--rosa-s);min-height:3.75em;margin:22px 0}
+#memory-stato,#data-esito{min-height:2.8em;color:var(--rosa-s)}
+#data-gioco{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:20px}
+#data-gioco label{display:grid;gap:6px;max-width:100%;font-size:13px;color:var(--tenue)}
+#data-gioco input{width:85px;max-width:100%;box-sizing:border-box;font:inherit;min-height:46px;padding:10px;border:1px solid #956781;border-radius:5px;background:#fffafb;color:#4f263b}
+@media(max-width:440px){.memory-carte{gap:7px}.memory-carta{font-size:15px}.giochi-coppia h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.memory-carta{transition:none;transform:none}}
