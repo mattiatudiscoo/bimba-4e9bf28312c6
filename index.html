@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8eff0">
-<meta name="description" content="L'album di Samantha ❤️‍🔥 e Mattia. Ricordi, parole e cose da vivere insieme, dal 19 dicembre 2025.">
-<title>Il nostro primo anniversario · Samantha ❤️‍🔥 e Mattia · 2026</title>
+<meta name="description" content="L'album di Samantha e Mattia ❤️‍🔥. Ricordi, parole e cose da vivere insieme, dal 19 dicembre 2025.">
+<title>Il nostro primo anniversario · Samantha e Mattia ❤️‍🔥 · 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="album.css?v=20261204">
+<link rel="stylesheet" href="album.css?v=20261204c">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -25,7 +25,7 @@
   <small>Un tocco alla volta, riempi il cuore per aprire il tuo regalo.</small>
 </div>
 
-<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">B & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-vali">Per te</a><a href="anniversari.html">I nostri anni</a></div></nav>
+<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-vali">Per te</a><a href="anniversari.html">I nostri anni</a></div></nav>
 <main id="album" inert>
   <section id="s-hero" lang="it">
     <p class="capitolo-anno">Il nostro primo anniversario · 2026</p>
@@ -331,13 +331,13 @@ const chiaveAnno = chiave => chiave + '-' + CONFIG.anno;
 const leggiStato = chiave => { try { const raw = localStorage.getItem(chiaveAnno(chiave)) ?? (CONFIG.anno === 2026 ? localStorage.getItem(chiave) : null); const v = JSON.parse(raw || '[]'); return Array.isArray(v) ? v.filter(Number.isInteger) : []; } catch { return []; } };
 const salvaStato = (chiave, valore) => { try { localStorage.setItem(chiaveAnno(chiave), JSON.stringify(valore)); } catch {} };
 $('#busta-nome').textContent = CONFIG.lei;
-$('#nomi').textContent = CONFIG.lei + ' & ' + CONFIG.lui;
+$('#nomi').textContent = CONFIG.lei.replace(/\s*❤️‍🔥/, '') + ' & ' + CONFIG.lui + ' ❤️‍🔥';
 $('#firma').textContent = 'Con tutto il cuore, ' + CONFIG.lui;
 
 // foto, con un cuore al suo posto se manca il file
 $('#foto').innerHTML = '<span class="foto-riserva" lang="es">Nuestro primer capítulo</span>';
 const img = new Image();
-img.alt = 'Samantha ❤️‍🔥 e Mattia';
+img.alt = 'Samantha e Mattia ❤️‍🔥';
 img.onload = () => { $('#foto').innerHTML = ''; $('#foto').appendChild(img); };
 img.src = CONFIG.foto;
 
@@ -502,7 +502,7 @@ function coriandoli(n) {
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
   // copertina
   $('#hero-nome').textContent = CONFIG.lei;
-  $('#hero-coppia').textContent = CONFIG.lei + ' & ' + CONFIG.lui;
+  $('#hero-coppia').textContent = CONFIG.lei.replace(/\s*❤️‍🔥/, '') + ' & ' + CONFIG.lui + ' ❤️‍🔥';
   $('#hero-data').textContent = CONFIG.data;
   const cop = new Image(); cop.alt = '';
   cop.onload = () => { $('#copertina-vuoto').remove(); $('#copertina').prepend(cop); };
@@ -604,6 +604,6 @@ function coriandoli(n) {
 })();
 </script>
 
-<script src="giochi.js?v=20261204"></script>
+<script src="giochi.js?v=20261204c"></script>
 </body>
 </html>

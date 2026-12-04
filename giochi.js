@@ -14,7 +14,7 @@
     return items;
   }
   function cover(button) {
-    button.textContent = 'B & M'; button.classList.remove('scoperta');
+    button.textContent = 'S & M'; button.classList.remove('scoperta');
     button.setAttribute('aria-label', `Carta ${Number(button.dataset.position) + 1}, coperta`);
     button.setAttribute('aria-pressed', 'false');
   }

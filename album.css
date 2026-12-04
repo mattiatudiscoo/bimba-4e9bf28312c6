@@ -168,3 +168,83 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .archivio-anni li a:focus-visible{outline:3px solid #622e46;outline-offset:4px}
 .archivio-anni li span,.archivio-anni li p{font-size:14px}
 .archivio-anni li h2{font-size:38px;line-height:1.15;margin:12px 0}
+
+/* Album rilegato: carta, tela blu, ottone e piccoli tavoli da gioco. */
+:root{--crema:#f7edef;--carta:#fffbf6;--rosa-s:#65364c;--rosa-c:#dfc5cc;--inchiostro:#21394b;--oro:#c7aa76}
+body{background-image:radial-gradient(ellipse at 0 15%,#eacfd650,transparent 55%),repeating-linear-gradient(0deg,#65364c03 0 1px,transparent 1px 5px)}
+.album-nav{background:#f7edefed;backdrop-filter:blur(16px);border-bottom-color:#65364c20}
+.album-nav .monogramma{font-style:italic;font-size:28px;letter-spacing:-.04em}
+.album-nav div{gap:26px}.album-nav div a{position:relative;text-decoration:none}
+.album-nav div a::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:1px;background:var(--rosa-s);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.album-nav div a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+#busta{background:radial-gradient(ellipse at 50% 35%,#fffaf5 0,#f4e3e7 80%);gap:15px}
+#busta::before{inset:20px;border:1px solid #b9949c;border-radius:46% 46% 3px 3px / 22% 22% 3px 3px}
+#busta>.eti{font:italic 400 22px/1.3 'Cormorant Garamond',Georgia,serif;color:var(--rosa-s)}
+#busta h1{font-size:clamp(50px,8.5vw,92px);line-height:1.06;font-weight:400;max-width:90vw}
+#busta .lettera{width:220px;height:140px;transform:scale(.85) rotate(-5deg);margin:0 0 -12px}
+#busta .lettera .corpo{background:#bf8796}.lettera .corpo::after{background:#d6a5af}
+#busta .lettera .lembo{background:#b97e8f}
+#busta .lettera .sigillo{background:var(--rosa-s);box-shadow:0 2px 6px #65364c30,inset 0 0 0 3px #ffffff20}
+.cuore-battiti{width:88px;height:88px;filter:drop-shadow(0 6px 10px #65364c16)}
+#busta .btn{border-radius:100px;padding-inline:30px}
+#busta .bozza-busta{font-size:11px;padding:8px 12px;border:1px solid #65364c25;border-radius:5px}
+.btn{border-radius:100px;padding-inline:24px;box-shadow:0 4px 12px #65364c12}
+.btn:hover{box-shadow:0 6px 18px #65364c20}.btn-no,.opzione{border-radius:12px}
+section{padding-block:76px}section+section{border-top-color:#65364c24}
+section h2{font-weight:400;letter-spacing:-.035em}
+.capitolo-anno{text-align:left;margin:6px 0 16px;font-size:13px;font-style:italic}
+.copertina{border-radius:5px 18px 18px 5px;box-shadow:12px 15px 0 -8px #e6d9d2,14px 18px 0 -8px #cab9b2,0 24px 45px -22px #21394b70;background:var(--inchiostro);isolation:isolate}
+.copertina::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0d21394d,transparent 4%,#ffffff0d 5%,transparent 6%),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 4px);pointer-events:none;z-index:1}
+.copertina::after{content:'';position:absolute;inset:24px 24px 24px 32px;border:1px solid #c7aa7675;border-radius:1px 9px 9px 1px;z-index:2;pointer-events:none}
+.copertina .velo{padding:60px 64px 65px;min-height:570px;background:linear-gradient(0deg,#142c40d9,transparent 95%)}
+.copertina .per{font:italic 400 26px 'Cormorant Garamond',Georgia,serif;color:#e0cba6;opacity:1}
+.copertina h2{font-weight:400;font-size:clamp(65px,8.8vw,108px);max-width:100%;margin:12px 0 26px}
+.copertina .data{padding-top:18px;border-top:1px solid #c7aa7660;color:#e0cba6;opacity:1;width:fit-content}
+.copertina .vuoto{color:#c7aa7612;font-style:italic;padding:35px 48px;font-size:240px;align-items:flex-start}
+.copertina .vuoto::after{display:none}
+.avviso-bozza{background:#fffaf588;border-left-width:2px;font-size:12px;line-height:1.6;border-radius:0 6px 6px 0}
+.polaroid{padding:14px 14px 52px;background:var(--carta);box-shadow:0 3px 4px #65364c0a,0 18px 36px -14px #65364c30}
+.polaroid::before{content:'';position:absolute;z-index:1;top:-11px;left:calc(50% - 44px);width:88px;height:27px;background:#d7bc9299;transform:rotate(3deg);box-shadow:0 1px 1px #fff8}
+.polaroid .did{font-style:italic}.contatore .grande{font-size:clamp(32px,3.8vw,46px);margin:18px 0}
+.contatore .hms{display:inline-block;padding:10px 0;border-top:1px solid var(--rosa-c);border-bottom:1px solid var(--rosa-c);font-size:12px}
+.scatto{background:var(--carta);box-shadow:0 6px 16px #65364c14}.scatto .did{font-style:italic}
+.lettera-carta{border:1px solid #dfc5cc80;border-radius:3px;padding:48px 56px;box-shadow:5px 6px 0 -2px #efe0df,0 16px 38px -25px #65364c40}
+.lettera-carta p{font-size:25px;line-height:1.65}
+.vale{background:var(--carta);border-radius:2px 10px 10px 2px;box-shadow:0 4px 14px #65364c08}
+.vale::before{border-left-color:#bca07c}.sorpresa-box{border-radius:16px;background:var(--inchiostro);box-shadow:inset 0 0 0 10px var(--inchiostro),inset 0 0 0 11px #c7aa7655}
+.giochi-coppia{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}
+.giochi-coppia>h2,.giochi-coppia>p{grid-column:1/-1}
+.memory-titolo{grid-column:1;grid-row:3;align-self:start;margin-top:30px;gap:12px}
+#memory-stato{grid-column:1;grid-row:4;margin-top:14px;min-height:0;font-size:13px}
+.memory-carte{grid-column:1;grid-row:5;gap:9px;margin-top:12px;max-width:none}
+.memory-carta{border-radius:7px;background:repeating-linear-gradient(45deg,#c7aa7610 0 1px,transparent 1px 9px),var(--inchiostro);border:1px solid #c7aa7665;box-shadow:inset 0 0 0 5px var(--inchiostro),inset 0 0 0 6px #c7aa7655;font-size:19px;color:#e6d4b0;transition:transform .2s,background .2s}
+.memory-carta.scoperta,.memory-carta.trovata{box-shadow:inset 0 0 0 4px #fff8;background:var(--carta);color:var(--rosa-s);border-color:#b9949c}
+.memory-carta.trovata{background:#eadce1}
+.domanda-insieme{grid-column:2;grid-row:3/6;margin-top:30px;padding:30px;background:#eadce180;border:1px solid #c5a5b266;border-radius:40% 40% 8px 8px / 12% 12% 8px 8px}
+#domanda-coppia{font-size:32px;min-height:0;margin:24px 0 30px}.data-cuore{grid-column:1/-1;border-top:1px solid var(--rosa-c);padding-top:28px}
+#data-gioco input{border-radius:8px;background:var(--carta)}
+#s-altri-giochi .giochi-coppia{grid-template-columns:1fr 1fr;gap:28px}
+.gioco-tris,.sintonia,.dado-affetto{padding:28px;background:var(--carta);border:1px solid #dfc5cc90;border-radius:14px}
+.dado-affetto{grid-column:1/-1;display:grid;grid-template-columns:110px 1fr;gap:6px 24px;align-items:center}
+.dado-affetto h3,.dado-affetto>p:first-of-type{grid-column:1/-1}.dado-faccia{grid-column:1;grid-row:3/5;box-shadow:4px 5px 0 #e8d5df;background:var(--carta)}
+#dado-esito{grid-column:2;min-height:0;margin:18px 0}#dado-lancia{grid-column:2;justify-self:start}
+.tris-caselle{margin:24px auto}.tris-casella{background:#f7edef;border-color:#dbc1c9;border-radius:10px;font-size:38px}
+.tris-casella.vincente{background:#e8d5df;border-color:var(--rosa-s)}
+.chiusura{padding-top:45px}.chiusura .serif{font-style:italic;font-size:36px}
+.archivio-anni{padding-top:64px}.archivio-anni ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.archivio-anni li{background:var(--inchiostro);border:0;border-radius:4px 16px 16px 4px;box-shadow:6px 8px 0 -3px #dfcec8}
+.archivio-anni li a{padding:34px;color:#fffbf6;border:1px solid #c7aa7655;margin:12px;min-height:220px;border-radius:2px 8px 8px 2px}
+.archivio-anni li span{color:#e0cba6}.archivio-anni li h2{font-weight:400;font-size:44px;margin:18px 0 24px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.memory-carta:not(:disabled):hover{transform:translateY(-3px)}.tris-casella:not(:disabled):hover{background:#ecdde3}.scatto{transition:transform .3s}.scatto:hover{transform:rotate(-1deg) translateY(-4px)}}
+@media(max-width:700px){
+ section{padding-block:48px}.album-nav{padding:10px 20px;gap:10px}.album-nav .monogramma{font-size:25px}.album-nav div{gap:3px 16px;max-width:250px;font-size:12px}
+ #busta::before{inset:14px;border-radius:46% 46% 3px 3px / 16% 16% 3px 3px}#busta{padding:30px 24px;gap:13px}
+ .copertina .velo{min-height:520px;padding:38px 28px 44px}.copertina::after{inset:17px 17px 17px 22px}.copertina h2{font-size:clamp(52px,15.2vw,86px);line-height:1.08}.copertina .vuoto{font-size:180px;padding:32px}.copertina .data{font-size:12px}
+ .lettera-carta{padding:30px 25px}.lettera-carta p{font-size:23px}
+ .giochi-coppia,#s-altri-giochi .giochi-coppia{grid-template-columns:minmax(0,1fr);gap:0}
+ .memory-titolo,#memory-stato,.memory-carte,.domanda-insieme{grid-column:1;grid-row:auto}
+ .domanda-insieme{margin-top:8px;padding:28px 22px}.gioco-tris,.sintonia,.dado-affetto{margin-top:18px;padding:24px}.dado-affetto{grid-template-columns:78px minmax(0,1fr);gap:4px 18px}.dado-faccia{width:68px;height:68px;font-size:34px}
+ .archivio-anni ol{grid-template-columns:1fr}.archivio-anni li a{min-height:190px}
+}
+@media(max-width:350px){#busta{gap:10px}#busta h1{font-size:45px}#busta>.eti{font-size:19px}.album-nav{padding-inline:16px}.album-nav div{gap:2px 12px;font-size:11px}.album-nav .monogramma{font-size:23px}.domanda-insieme,.gioco-tris,.sintonia,.dado-affetto{padding:20px}.memory-carta{font-size:17px}}
+@media(max-height:700px){#busta{gap:7px;padding-block:25px}#busta h1{font-size:48px}#busta .lettera{transform:scale(.65) rotate(-5deg);margin-top:-15px;margin-bottom:-28px}.cuore-battiti{height:68px;width:68px}}
