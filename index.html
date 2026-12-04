@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8eff0">
 <meta name="description" content="L'album di Bimba e Mattia. Ricordi, parole e cose da vivere insieme, dal 19 dicembre 2025.">
-<title>Per te, Bimba · Para ti</title>
+<title>Il nostro primo anniversario · Bimba e Mattia · 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="album.css?v=20261203">
+<link rel="stylesheet" href="album.css?v=20261204">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -16,17 +16,19 @@
 <div id="busta">
   <span class="eti">Un regalo per te</span>
   <h1 class="serif" id="busta-nome"></h1>
-  <div class="lettera" id="lettera" role="button" tabindex="0" aria-label="Apri la busta"><div class="corpo"></div><div class="lembo"></div><div class="sigillo">♥</div></div>
-  <button class="btn" id="apri">Tocca per aprire</button>
-  <div class="gate" aria-hidden="true">
-    <svg viewBox="0 0 100 100"><path class="base" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/><path class="traccia" id="cuore-traccia" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/></svg>
-    <small>oppure ripassa il cuore con il dito</small>
-  </div>
+  <div class="lettera" id="lettera" aria-hidden="true"><div class="corpo"></div><div class="lembo"></div><div class="sigillo">♥</div></div>
+  <button type="button" class="cuore-battiti" id="cuore-riempi" aria-label="Aggiungi un battito al cuore">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cuore-livello"><rect id="cuore-acqua" x="0" y="100" width="100" height="100"/></clipPath></defs><path class="vuoto" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/><path class="pieno" clip-path="url(#cuore-livello)" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/></svg>
+  </button>
+  <div id="cuore-progresso" role="progressbar" aria-label="Battiti del cuore" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="cuore-conto" aria-live="polite">0 di 8 battiti</span></div>
+  <button class="btn" id="apri" type="button">Aggiungi un battito</button>
+  <small>Un tocco alla volta, riempi il cuore per aprire il tuo regalo.</small>
 </div>
 
-<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">B & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-vali">Per te</a></div></nav>
+<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">B & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-vali">Per te</a><a href="anniversari.html">I nostri anni</a></div></nav>
 <main id="album" inert>
   <section id="s-hero" lang="it">
+    <p class="capitolo-anno">Il nostro primo anniversario · 2026</p>
     <div class="copertina" id="copertina">
       <div class="vuoto" id="copertina-vuoto" aria-hidden="true">S&M</div>
       <div class="velo"><div class="per">Per</div><h2 class="serif" id="hero-nome"></h2><div class="serif" id="hero-coppia" style="font-size:18px"></div><div class="data" id="hero-data"></div></div>
@@ -147,6 +149,37 @@
     </div>
   </section>
 
+  <section id="s-altri-giochi" lang="it">
+    <div class="carta giochi-coppia">
+      <h2 class="serif">Ancora cinque minuti insieme?</h2>
+      <div class="gioco-tris">
+        <h3 class="serif">Cuori contro stelle</h3>
+        <p>Un tris per due: passatevi il telefono e provate a fare una fila.</p>
+        <p id="tris-stato" role="status">Cominciano i cuori ♥</p>
+        <div id="tris-caselle" class="tris-caselle" aria-label="Tris per due"></div>
+        <button id="tris-nuovo" class="btn pic" type="button">Nuova partita</button>
+      </div>
+      <div class="sintonia" lang="es">
+        <h3 class="serif">¿Estamos en sintonía?</h3>
+        <p>Elegid sin mirar la respuesta del otro. Después, descubrid si habéis pensado lo mismo. No hay un resultado mejor: es una excusa para conoceros.</p>
+        <p id="sintonia-domanda" class="serif"></p>
+        <p id="sintonia-turno" role="status"></p>
+        <div id="sintonia-opzioni" class="opzioni"></div>
+        <button id="sintonia-passa" class="btn" type="button" hidden>Pasa el teléfono</button>
+        <button id="sintonia-rivela" class="btn" type="button" hidden>Descubrir nuestras respuestas</button>
+        <p id="sintonia-esito" role="status"></p>
+        <button id="sintonia-altra" class="btn pic" type="button">Cambiar pregunta</button>
+      </div>
+      <div class="dado-affetto">
+        <h3 class="serif">Il dado delle coccole</h3>
+        <p>Un gesto piccolo, da fare solo se va a entrambi. Potete sempre scegliere un'altra idea.</p>
+        <span id="dado-faccia" class="dado-faccia" aria-hidden="true">♡</span>
+        <p id="dado-esito" role="status">A chi tocca il prossimo sorriso?</p>
+        <button id="dado-lancia" class="btn" type="button">Lancia il dado</button>
+      </div>
+    </div>
+  </section>
+
   <section id="s-sorpresa" lang="it">
     <div class="carta sorpresa-box">
       <div class="cuore" aria-hidden="true">♥</div>
@@ -166,34 +199,108 @@
 <script>
 // ====== DA PERSONALIZZARE ======
 const CONFIG = {
-  bozza: true,                         // false solo per la consegna; sezioni non confermate nascoste
-  confermati: [],                     // id delle sezioni con contenuti scelti da Mattia
-  lei: 'Bimba',
-  lui: 'Mattia',
-  inizio: '2025-12-19T00:00:00',      // insieme dal 19/12/2025 (Moglie.md)
-  foto: 'foto.jpg',                    // la foto va nella stessa cartella del file
-  centro: [46.0620, 13.2350],
-  luoghi: [],                         // inserire solo luoghi veri forniti da Mattia
-  data: '19 dicembre 2025',
-  musica: 'musica.mp3',                // la vostra canzone, nella stessa cartella (se manca il lettore non compare)
-  musicaTitolo: 'La nostra canzone',
-  galleria: [                          // foto1.jpg ... nella stessa cartella; senza il file resta un cuore
-    {f: 'foto1.jpg', t: 'Un momento nuestro'}, {f: 'foto2.jpg', t: 'Un momento nuestro'}, {f: 'foto3.jpg', t: 'Un momento nuestro'},
-    {f: 'foto4.jpg', t: 'Un momento nuestro'}, {f: 'foto5.jpg', t: 'Un momento nuestro'}
+  "bozza": true,
+  "confermati": [],
+  "lei": "Bimba",
+  "lui": "Mattia",
+  "inizio": "2025-12-19T00:00:00",
+  "foto": "foto.jpg",
+  "centro": [
+    46.062,
+    13.235
   ],
-  lettera: ['La tua lettera per Bimba troverà posto qui.', 'Testo da scrivere con le tue parole.'],
-  tappe: [                             // data + titolo + frase; aggiungine quante vuoi
-    {d: '19 dicembre 2025', t: 'Insieme dal 19 dicembre 2025', x: ''}
+  "luoghi": [],
+  "data": "19 dicembre 2025",
+  "musica": "musica.mp3",
+  "musicaTitolo": "La nostra canzone",
+  "galleria": [
+    {
+      "f": "foto1.jpg",
+      "t": "Un momento nuestro"
+    },
+    {
+      "f": "foto2.jpg",
+      "t": "Un momento nuestro"
+    },
+    {
+      "f": "foto3.jpg",
+      "t": "Un momento nuestro"
+    },
+    {
+      "f": "foto4.jpg",
+      "t": "Un momento nuestro"
+    },
+    {
+      "f": "foto5.jpg",
+      "t": "Un momento nuestro"
+    }
   ],
-  vocali: [                            // messaggi vocali tuoi (file audio nella stessa cartella); quelli mancanti non compaiono
-    {t: 'Per te', f: 'vocale1.m4a'}, {t: 'Per quando sei triste', f: 'vocale2.m4a'}
+  "lettera": [
+    "La tua lettera per Bimba troverà posto qui.",
+    "Testo da scrivere con le tue parole."
   ],
-  quiz: {domanda: 'Una pregunta sobre nuestra historia', opzioni: ['Opción A', 'Opción B', 'Opción C'], risposta: 'Pregunta y respuestas por personalizar.'},
-  sorpresa: {titolo: 'Il tuo messaggio speciale', testo: 'Da scegliere e scrivere prima della consegna.'},
-  lista: ['Viajar juntos', 'Ver el amanecer', 'Una escapada de fin de semana', 'Ir a un concierto', 'Cocinar juntos'],
-  vali: ['Un bacio', 'Un massaggio', 'Il film che scegli tu', 'La colazione a letto', 'Dormire abbracciati', 'Una serata al telefono'],
-  ruota: ['Sorpresa', 'Cena', 'Cine', 'Pícnic', 'Baile', 'Helado'],
-  domande: {Sorpresa: '¿Te preparo una sorpresa?', Cena: '¿Te llevo a cenar?', Cine: '¿Vamos al cine?', 'Pícnic': '¿Hacemos un pícnic?', Baile: '¿Te invito a bailar?', Helado: '¿Te invito a tomar un helado?'}
+  "tappe": [
+    {
+      "d": "19 dicembre 2025",
+      "t": "Insieme dal 19 dicembre 2025",
+      "x": ""
+    }
+  ],
+  "vocali": [
+    {
+      "t": "Per te",
+      "f": "vocale1.m4a"
+    },
+    {
+      "t": "Per quando sei triste",
+      "f": "vocale2.m4a"
+    }
+  ],
+  "quiz": {
+    "domanda": "Una pregunta sobre nuestra historia",
+    "opzioni": [
+      "Opción A",
+      "Opción B",
+      "Opción C"
+    ],
+    "risposta": "Pregunta y respuestas por personalizar."
+  },
+  "sorpresa": {
+    "titolo": "Il tuo messaggio speciale",
+    "testo": "Da scegliere e scrivere prima della consegna."
+  },
+  "lista": [
+    "Viajar juntos",
+    "Ver el amanecer",
+    "Una escapada de fin de semana",
+    "Ir a un concierto",
+    "Cocinar juntos"
+  ],
+  "vali": [
+    "Un bacio",
+    "Un massaggio",
+    "Il film che scegli tu",
+    "La colazione a letto",
+    "Dormire abbracciati",
+    "Una serata al telefono"
+  ],
+  "ruota": [
+    "Sorpresa",
+    "Cena",
+    "Cine",
+    "Pícnic",
+    "Baile",
+    "Helado"
+  ],
+  "domande": {
+    "Sorpresa": "¿Te preparo una sorpresa?",
+    "Cena": "¿Te llevo a cenar?",
+    "Cine": "¿Vamos al cine?",
+    "Pícnic": "¿Hacemos un pícnic?",
+    "Baile": "¿Te invito a bailar?",
+    "Helado": "¿Te invito a tomar un helado?"
+  },
+  "anno": 2026
 };
 // ================================
 const $ = s => document.querySelector(s);
@@ -218,10 +325,11 @@ daConfermare.forEach(id => {
   sezione.prepend(avviso);
 });
 // Evita ancore a sezioni escluse nella versione di consegna.
-document.querySelectorAll('.album-nav a').forEach(a => { if (document.querySelector(a.getAttribute('href'))?.hidden) a.hidden = true; });
+document.querySelectorAll('.album-nav a[href^="#"]').forEach(a => { if (document.querySelector(a.getAttribute('href'))?.hidden) a.hidden = true; });
 // Il sito resta utilizzabile anche con archivio locale disabilitato o dati corrotti.
-const leggiStato = chiave => { try { const v = JSON.parse(localStorage.getItem(chiave) || '[]'); return Array.isArray(v) ? v.filter(Number.isInteger) : []; } catch { return []; } };
-const salvaStato = (chiave, valore) => { try { localStorage.setItem(chiave, JSON.stringify(valore)); } catch {} };
+const chiaveAnno = chiave => chiave + '-' + CONFIG.anno;
+const leggiStato = chiave => { try { const raw = localStorage.getItem(chiaveAnno(chiave)) ?? (CONFIG.anno === 2026 ? localStorage.getItem(chiave) : null); const v = JSON.parse(raw || '[]'); return Array.isArray(v) ? v.filter(Number.isInteger) : []; } catch { return []; } };
+const salvaStato = (chiave, valore) => { try { localStorage.setItem(chiaveAnno(chiave), JSON.stringify(valore)); } catch {} };
 $('#busta-nome').textContent = CONFIG.lei;
 $('#nomi').textContent = CONFIG.lei + ' & ' + CONFIG.lui;
 $('#firma').textContent = 'Con tutto il cuore, ' + CONFIG.lui;
@@ -265,9 +373,17 @@ function apri() {
     setTimeout(() => mappa?.invalidateSize(), 400);
   }, 900);
 }
-$('#apri').onclick = apri;
-$('#lettera').onclick = apri;
-$('#lettera').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } };
+let battiti = 0;
+function battito() {
+  if (battiti >= 8) return;
+  battiti++;
+  $('#cuore-acqua').setAttribute('y', String(100-battiti*12.5));
+  $('#cuore-progresso').setAttribute('aria-valuenow', String(battiti));
+  $('#cuore-conto').textContent = battiti + ' di 8 battiti';
+  if (battiti === 8) { $('#apri').disabled = true; $('#cuore-riempi').disabled = true; apri(); }
+}
+$('#apri').onclick = battito;
+$('#cuore-riempi').onclick = battito;
 $('.album-nav').inert = true;
 
 // le sezioni compaiono mentre si scorre
@@ -485,25 +601,9 @@ function coriandoli(n) {
   $('#sorpresa-testo').textContent = CONFIG.sorpresa.testo;
   $('#scopri').onclick = () => { $('#rivela').style.display = 'block'; $('#scopri').style.display = 'none'; coriandoli(80); $('#rivela').scrollIntoView({behavior: 'smooth', block: 'center'}); };
 
-  // Il gesto segue il cuore: muoversi altrove non contribuisce all'apertura.
-  const tr = $('#cuore-traccia'), len = tr.getTotalLength();
-  tr.style.strokeDasharray = len; tr.style.strokeDashoffset = len;
-  const svg = tr.ownerSVGElement, punti = Array.from({length:100}, (_,i) => tr.getPointAtLength(len*i/100)), passati = new Set();
-  let disegna = false, cuorePronto = false;
-  const traccia = e => {
-    if (!disegna) return;
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-    punti.forEach((q,i) => { if (Math.hypot(q.x-p.x,q.y-p.y)<11) passati.add(i); });
-    tr.style.strokeDashoffset = len*(1-passati.size/100);
-    if (passati.size >= 80) { cuorePronto = true; }
-  };
-  svg.addEventListener('pointerdown', e => { disegna = true; svg.setPointerCapture(e.pointerId); traccia(e); });
-  svg.addEventListener('pointermove', traccia);
-  svg.addEventListener('pointerup', () => { disegna = false; if (cuorePronto) apri(); });
-  svg.addEventListener('pointercancel', () => { disegna = false; cuorePronto = false; });
 })();
 </script>
 
-<script src="giochi.js?v=20261203"></script>
+<script src="giochi.js?v=20261204"></script>
 </body>
 </html>
