@@ -76,6 +76,9 @@
     sezione.innerHTML = '<div class="carta sorpresa-box"><div class="cuore" aria-hidden="true">💍</div><h2 class="serif"></h2><p></p></div>';
     sezione.querySelector('h2').textContent = leggi('TGUgc29ycHJlc2Ugbm9uIGVyYW5vIGZpbml0ZSBxdWkg8J+Yjw==');
     sezione.querySelector('p').textContent = leggi('QydlcmEgYW5jaGUgcXVlc3RvOiBpbCB0dW8gYW5lbGxvLiBUaSBhbW8sIGJpbWJhIOKdpO+4j+KAjfCflKU=');
+    const foto = new Image(); foto.src = (CONFIG.banner || 'foto/x').replace(/[^/]*$/, 'anello-20dic.jpg'); foto.alt = 'Il tuo anello'; foto.className = 'foto-anello';
+    foto.onerror = () => foto.remove();
+    sezione.querySelector('p').after(foto);
     spazio.appendChild(sezione);
   }
 })();
