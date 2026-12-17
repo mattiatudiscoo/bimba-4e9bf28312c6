@@ -427,14 +427,18 @@ function apri() {
     setTimeout(() => mappa?.invalidateSize(), 400);
   }, 900);
 }
+// 2026: 12 battiti (uno per mese); dal secondo anniversario tanti battiti quanti sono gli anni insieme.
+const BATTITI = CONFIG.anno === 2026 ? 12 : Math.max(1, CONFIG.anno - 2025);
+$('#cuore-progresso').setAttribute('aria-valuemax', String(BATTITI));
+$('#cuore-conto').textContent = '0 di ' + BATTITI + (BATTITI === 1 ? ' battito' : ' battiti');
 let battiti = 0;
 function battito() {
-  if (battiti >= 12) return;
+  if (battiti >= BATTITI) return;
   battiti++;
-  $('#cuore-acqua').setAttribute('y', String(100-battiti*100/12));
+  $('#cuore-acqua').setAttribute('y', String(100-battiti*100/BATTITI));
   $('#cuore-progresso').setAttribute('aria-valuenow', String(battiti));
-  $('#cuore-conto').textContent = battiti + ' di 12 battiti';
-  if (battiti === 12) { $('#apri').disabled = true; $('#cuore-riempi').disabled = true; apri(); }
+  $('#cuore-conto').textContent = battiti + ' di ' + BATTITI + (BATTITI === 1 ? ' battito' : ' battiti');
+  if (battiti === BATTITI) { $('#apri').disabled = true; $('#cuore-riempi').disabled = true; apri(); }
 }
 $('#apri').onclick = battito;
 $('#cuore-riempi').onclick = battito;
