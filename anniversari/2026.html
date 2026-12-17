@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/png" href="../favicon.png?v=20261217">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261217">
-<link rel="stylesheet" href="../album.css?v=20261217sera">
+<link rel="stylesheet" href="../album.css?v=20261217musica">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -34,7 +34,7 @@
       <div class="velo"><div class="per">Per</div><h2 class="serif" id="hero-nome"></h2><div class="serif" id="hero-coppia" style="font-size:18px"></div><div class="data" id="hero-data"></div></div>
       <div class="copertina-foto" id="copertina-foto"><div class="vuoto" id="copertina-vuoto" aria-hidden="true">S&M</div></div>
     </div>
-    <div class="musica" id="musica"><button class="suona" id="suona" aria-label="Riproduci la musica">▶</button><div class="tx"><small>La nostra canzone</small><span class="serif" id="musica-titolo"></span></div></div>
+    <div class="musica" id="musica"><div class="m-cop" id="m-cop" aria-hidden="true"></div><div class="m-corpo"><div class="tx"><small>La nostra canzone</small><span id="musica-titolo"></span><em id="musica-artista"></em></div><div class="m-barra" id="m-barra" role="progressbar" aria-label="Avanzamento della canzone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="m-prog"></i></div><div class="m-tempi"><span id="m-t1">0:00</span><span id="m-t2">0:00</span></div></div><button class="suona" id="suona" aria-label="Riproduci la musica">▶</button></div>
   </section>
 
   <section id="s-intro" lang="es">
@@ -211,7 +211,7 @@ const CONFIG = {
   "data": "19 dicembre 2025",
   "musica": "../musica.mp3",
   "musicaTitolo": "Vuelve — Anuel AA",
-  "spotifyTrack": "4ahIZE1DJMjXcbw2DbXn3l",
+  "spotifyTrack": "",
   "galleria": [
     {
       "f": "../foto/393.jpg",
@@ -569,7 +569,11 @@ function coriandoli(n) {
   const aiutoMusica = document.createElement('p'); aiutoMusica.hidden = true; aiutoMusica.className = 'messaggio-stato'; aiutoMusica.setAttribute('aria-live','polite'); aiutoMusica.textContent = 'Tocca ▶ per ascoltare la nostra canzone.';
   $('#musica').after(aiutoMusica);
   const indicaPlay = () => { aiutoMusica.hidden = false; };
-  mus.addEventListener('canplay', () => { $('#musica').classList.add('pronta'); $('#musica-titolo').textContent = CONFIG.musicaTitolo; }, {once: true});
+  const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const [mTit, mArt] = String(CONFIG.musicaTitolo || '').split(' — ');
+  mus.addEventListener('canplay', () => { $('#musica').classList.add('pronta'); $('#musica-titolo').textContent = mTit; $('#musica-artista').textContent = mArt || ''; $('#m-cop').style.backgroundImage = 'url("' + CONFIG.foto + '")'; $('#m-t2').textContent = mmss(mus.duration); }, {once: true});
+  mus.addEventListener('timeupdate', () => { const p = mus.duration ? mus.currentTime / mus.duration * 100 : 0; $('#m-prog').style.width = p + '%'; $('#m-barra').setAttribute('aria-valuenow', Math.round(p)); $('#m-t1').textContent = mmss(mus.currentTime); });
+  $('#m-barra').onclick = e => { if (!mus.duration) return; const r = e.currentTarget.getBoundingClientRect(); mus.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * mus.duration; };
   if (!spotifyAttivo) mus.src = CONFIG.musica;
   const stato = () => { bt.textContent = mus.paused ? '▶' : '❚❚'; bt.setAttribute('aria-label', mus.paused ? 'Riproduci la musica' : 'Metti in pausa la musica'); };
   bt.onclick = () => { mus.paused ? mus.play().catch(indicaPlay) : mus.pause(); };
@@ -582,14 +586,30 @@ function coriandoli(n) {
     const iframe = document.createElement('iframe');
     iframe.title = 'Vuelve di Anuel AA — player Spotify';
     iframe.src = 'https://open.spotify.com/embed/track/' + CONFIG.spotifyTrack;
-    iframe.width = '100%'; iframe.height = '152'; iframe.loading = 'lazy';
+    iframe.width = '100%'; iframe.height = '152';
     iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     iframe.allowFullscreen = true;
     const link = document.createElement('a'); link.href = 'https://open.spotify.com/track/' + CONFIG.spotifyTrack;
     link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Apri Vuelve su Spotify';
     player.append(titolo, iframe, link);
-    // L'embed ha il proprio Play: non promette autoplay o la durata del brano disponibile.
-    window.avviaMusica = () => {};
+    // Avvio al gesto di apertura: comando "play" del protocollo dell'iFrame API di Spotify.
+    // Il browser lo accetta solo dopo un tocco; se non parte, resta l'invito a toccare ▶ nel player.
+    let pronto = false, inAttesa = false, suona = false, controllo = 0;
+    const manda = c => { try { iframe.contentWindow.postMessage({ command: c }, '*'); } catch (e) {} };
+    addEventListener('message', e => {
+      if (e.source !== iframe.contentWindow || !e.data) return;
+      if (e.data.type === 'ready') { pronto = true; manda('load_complete_ack'); if (inAttesa) { inAttesa = false; manda('play'); } }
+      if (e.data.type === 'playback_update' && e.data.payload) {
+        suona = !e.data.payload.isPaused;
+        if (suona) aiutoMusica.hidden = true;
+      }
+    });
+    window.avviaMusica = () => {
+      if (suona) return;
+      if (pronto) manda('play'); else inAttesa = true;
+      clearTimeout(controllo);
+      controllo = setTimeout(() => { if (!suona) indicaPlay(); }, 3500);
+    };
   }
 
   // galleria a scorrimento
@@ -671,7 +691,7 @@ function coriandoli(n) {
 })();
 </script>
 
-<script src="../regalo.js?v=20261217sera"></script>
-<script src="../giochi.js?v=20261217sera"></script>
+<script src="../regalo.js?v=20261217musica"></script>
+<script src="../giochi.js?v=20261217musica"></script>
 </body>
 </html>
