@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/png" href="../favicon.png?v=20261217">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261217">
-<link rel="stylesheet" href="../album.css?v=20261217blu">
+<link rel="stylesheet" href="../album.css?v=20261217play">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -34,7 +34,7 @@
       <div class="velo"><div class="per">Per</div><h2 class="serif" id="hero-nome"></h2><div class="serif" id="hero-coppia" style="font-size:18px"></div><div class="data" id="hero-data"></div></div>
       <div class="copertina-foto" id="copertina-foto"><div class="vuoto" id="copertina-vuoto" aria-hidden="true">S&M</div></div>
     </div>
-    <div class="musica" id="musica"><div class="m-cop" id="m-cop" aria-hidden="true"></div><div class="m-corpo"><svg class="m-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5.2 8.6c4.4-1.3 9.4-.9 13.4 1.4M5.9 12.1c3.7-1 7.9-.7 11.3 1.3M6.5 15.4c3-.8 6.3-.5 9.1 1" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></svg><div class="tx"><small>La nostra canzone</small><span id="musica-titolo"></span><em id="musica-artista"></em></div><div class="m-barra" id="m-barra" role="progressbar" aria-label="Avanzamento della canzone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="m-prog"></i></div><div class="m-tempi"><span id="m-t1">0:00</span><span id="m-t2">0:00</span></div></div><button class="suona" id="suona" aria-label="Riproduci la musica">▶</button></div>
+    <div class="musica" id="musica"><div class="m-cop" id="m-cop" aria-hidden="true"></div><div class="m-corpo"><svg class="m-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5.2 8.6c4.4-1.3 9.4-.9 13.4 1.4M5.9 12.1c3.7-1 7.9-.7 11.3 1.3M6.5 15.4c3-.8 6.3-.5 9.1 1" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></svg><div class="tx"><small>La nostra canzone</small><span id="musica-titolo"></span><em id="musica-artista"></em></div><div class="m-barra" id="m-barra" role="progressbar" aria-label="Avanzamento della canzone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="m-prog"></i></div><div class="m-tempi"><span id="m-t1">0:00</span><span id="m-t2">0:00</span></div></div><button class="suona" id="suona" aria-label="Riproduci la musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>
   </section>
 
   <section id="s-intro" lang="es">
@@ -566,7 +566,7 @@ function coriandoli(n) {
   const mus = new Audio(); mus.loop = true; mus.preload = 'metadata';
   const spotifyAttivo = typeof CONFIG.spotifyTrack === 'string' && /^[A-Za-z0-9]{22}$/.test(CONFIG.spotifyTrack);
   const bt = $('#suona');
-  const aiutoMusica = document.createElement('p'); aiutoMusica.hidden = true; aiutoMusica.className = 'messaggio-stato'; aiutoMusica.setAttribute('aria-live','polite'); aiutoMusica.textContent = 'Tocca ▶ per ascoltare la nostra canzone.';
+  const aiutoMusica = document.createElement('p'); aiutoMusica.hidden = true; aiutoMusica.className = 'messaggio-stato'; aiutoMusica.setAttribute('aria-live','polite'); aiutoMusica.textContent = 'Tocca play per ascoltare la nostra canzone.';
   $('#musica').after(aiutoMusica);
   const indicaPlay = () => { aiutoMusica.hidden = false; };
   const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
@@ -576,7 +576,8 @@ function coriandoli(n) {
   mus.addEventListener('timeupdate', () => { const p = mus.duration ? mus.currentTime / mus.duration * 100 : 0; $('#m-prog').style.width = p + '%'; $('#m-barra').setAttribute('aria-valuenow', Math.round(p)); $('#m-t1').textContent = mmss(mus.currentTime); });
   $('#m-barra').onclick = e => { if (!mus.duration) return; const r = e.currentTarget.getBoundingClientRect(); mus.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * mus.duration; };
   if (!spotifyAttivo) mus.src = CONFIG.musica;
-  const stato = () => { bt.textContent = mus.paused ? '▶' : '❚❚'; bt.setAttribute('aria-label', mus.paused ? 'Riproduci la musica' : 'Metti in pausa la musica'); };
+  const icPlay = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', icPausa = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  const stato = () => { bt.innerHTML = mus.paused ? icPlay : icPausa; bt.setAttribute('aria-label', mus.paused ? 'Riproduci la musica' : 'Metti in pausa la musica'); };
   bt.onclick = () => { mus.paused ? mus.play().catch(indicaPlay) : mus.pause(); };
   mus.onplay = () => { aiutoMusica.hidden = true; stato(); }; mus.onpause = stato;
   window.avviaMusica = () => { if ($('#musica').classList.contains('pronta')) mus.play().catch(indicaPlay); };
@@ -692,7 +693,7 @@ function coriandoli(n) {
 })();
 </script>
 
-<script src="../regalo.js?v=20261217blu"></script>
-<script src="../giochi.js?v=20261217blu"></script>
+<script src="../regalo.js?v=20261217play"></script>
+<script src="../giochi.js?v=20261217play"></script>
 </body>
 </html>
