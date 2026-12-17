@@ -21,7 +21,7 @@
   <button type="button" class="cuore-battiti" id="cuore-riempi" aria-label="Aggiungi un battito al cuore">
     <svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cuore-livello"><rect id="cuore-acqua" x="0" y="100" width="100" height="100"/></clipPath></defs><path class="vuoto" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/><path class="pieno" clip-path="url(#cuore-livello)" d="M50 88C10 56 2 30 22 16C36 7 48 14 50 26C52 14 64 7 78 16C98 30 90 56 50 88Z"/></svg>
   </button>
-  <div id="cuore-progresso" role="progressbar" aria-label="Battiti del cuore" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="cuore-conto" aria-live="polite">0 di 8 battiti</span></div>
+  <div id="cuore-progresso" role="progressbar" aria-label="Battiti del cuore" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="cuore-conto" aria-live="polite">0 di 12 battiti</span></div>
   <button class="btn" id="apri" type="button">Aggiungi un battito</button>
   <small>Tocca il cuore finché non si riempie. Poi si apre.</small>
 </div>
@@ -429,12 +429,12 @@ function apri() {
 }
 let battiti = 0;
 function battito() {
-  if (battiti >= 8) return;
+  if (battiti >= 12) return;
   battiti++;
-  $('#cuore-acqua').setAttribute('y', String(100-battiti*12.5));
+  $('#cuore-acqua').setAttribute('y', String(100-battiti*100/12));
   $('#cuore-progresso').setAttribute('aria-valuenow', String(battiti));
-  $('#cuore-conto').textContent = battiti + ' di 8 battiti';
-  if (battiti === 8) { $('#apri').disabled = true; $('#cuore-riempi').disabled = true; apri(); }
+  $('#cuore-conto').textContent = battiti + ' di 12 battiti';
+  if (battiti === 12) { $('#apri').disabled = true; $('#cuore-riempi').disabled = true; apri(); }
 }
 $('#apri').onclick = battito;
 $('#cuore-riempi').onclick = battito;
