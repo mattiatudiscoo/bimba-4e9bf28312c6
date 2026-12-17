@@ -68,7 +68,9 @@
   // La sorpresa dell'anello compare solo dal 20 dicembre 2026 (ora italiana).
   // Il testo è codificato, così non si legge aprendo il codice della pagina prima del tempo.
   const quando = Date.parse('2026-12-20T00:00:00+01:00');
-  const ora = window.ORA_PROVA ? Date.parse(window.ORA_PROVA) : Date.now();
+  // Anteprima temporanea per Mattia: l'indirizzo con ?anteprima-anello-7f3k mostra la sezione prima del 20/12. Da togliere dopo l'ok.
+  const anteprima = location.search.includes('anteprima-anello-7f3k');
+  const ora = anteprima ? quando : window.ORA_PROVA ? Date.parse(window.ORA_PROVA) : Date.now();
   const spazio = document.querySelector('#sorpresa-spazio');
   if (spazio && ora >= quando) {
     const leggi = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
