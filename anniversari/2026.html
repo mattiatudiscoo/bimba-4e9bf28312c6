@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8eff0">
+<meta name="theme-color" content="#fcf1f5">
 <meta name="description" content="L'album di Samantha e Mattia ❤️‍🔥. Ricordi, parole e cose da vivere insieme, dal 19 dicembre 2025.">
 <title>Il nostro primo anniversario · Samantha e Mattia ❤️‍🔥 · 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../album.css?v=20261204c">
+<link rel="stylesheet" href="../album.css?v=20261217foto">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -25,13 +24,13 @@
   <small>Un tocco alla volta, riempi il cuore per aprire il tuo regalo.</small>
 </div>
 
-<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-vali">Per te</a><a href="../anniversari.html">I nostri anni</a></div></nav>
+<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-giochi">Giochiamo</a><a href="../anniversari.html">I nostri anni</a></div></nav>
 <main id="album" inert>
   <section id="s-hero" lang="it">
     <p class="capitolo-anno">Il nostro primo anniversario · 2026</p>
     <div class="copertina" id="copertina">
-      <div class="vuoto" id="copertina-vuoto" aria-hidden="true">S&M</div>
       <div class="velo"><div class="per">Per</div><h2 class="serif" id="hero-nome"></h2><div class="serif" id="hero-coppia" style="font-size:18px"></div><div class="data" id="hero-data"></div></div>
+      <div class="copertina-foto" id="copertina-foto"><div class="vuoto" id="copertina-vuoto" aria-hidden="true">S&M</div></div>
     </div>
     <div class="musica" id="musica"><button class="suona" id="suona" aria-label="Riproduci la musica">▶</button><div class="tx"><small>La nostra canzone</small><span class="serif" id="musica-titolo"></span></div></div>
   </section>
@@ -131,16 +130,18 @@
     <div class="carta giochi-coppia">
       <h2 class="serif">Un piccolo gioco, noi due</h2>
       <p>Un cuore da ritrovare, una domanda da farci. Senza fretta.</p>
+      <div class="gioco-coppia gioco-memory">
       <div class="memory-titolo"><h3 class="serif">Trova la tua metà</h3><button class="btn pic" id="memory-nuovo" type="button">Mescola le carte</button></div>
       <p id="memory-stato" role="status">Trova le 6 coppie.</p>
       <div id="memory-carte" class="memory-carte" aria-label="Carte da abbinare"></div>
-      <div class="domanda-insieme" lang="es">
+      </div>
+      <div class="gioco-coppia domanda-insieme" lang="es">
         <h3 class="serif">Una pregunta para los dos</h3>
         <p>Responded por turnos. No hay respuestas correctas, solo ganas de escucharos.</p>
         <p id="domanda-coppia" class="serif" aria-live="polite">¿Qué pequeña cosa te hace sentir querido?</p>
         <button id="domanda-altra" class="btn" type="button">Otra pregunta</button>
       </div>
-      <div class="data-cuore">
+      <div class="gioco-coppia data-cuore">
         <h3 class="serif">La data del nostro inizio</h3>
         <p>Tre numeri, un piccolo capitolo da aprire.</p>
         <form id="data-gioco"><label>Giorno<input id="data-giorno" type="number" min="1" max="31" required inputmode="numeric"></label><label>Mese<input id="data-mese" type="number" min="1" max="12" required inputmode="numeric"></label><label>Anno<input id="data-anno" type="number" min="2000" max="2100" required inputmode="numeric"></label><button class="btn" type="submit">Apri il ricordo</button></form>
@@ -152,14 +153,14 @@
   <section id="s-altri-giochi" lang="it">
     <div class="carta giochi-coppia">
       <h2 class="serif">Ancora cinque minuti insieme?</h2>
-      <div class="gioco-tris">
+      <div class="gioco-coppia gioco-tris">
         <h3 class="serif">Cuori contro stelle</h3>
         <p>Un tris per due: passatevi il telefono e provate a fare una fila.</p>
         <p id="tris-stato" role="status">Cominciano i cuori ♥</p>
         <div id="tris-caselle" class="tris-caselle" aria-label="Tris per due"></div>
         <button id="tris-nuovo" class="btn pic" type="button">Nuova partita</button>
       </div>
-      <div class="sintonia" lang="es">
+      <div class="gioco-coppia sintonia" lang="es">
         <h3 class="serif">¿Estamos en sintonía?</h3>
         <p>Elegid sin mirar la respuesta del otro. Después, descubrid si habéis pensado lo mismo. No hay un resultado mejor: es una excusa para conoceros.</p>
         <p id="sintonia-domanda" class="serif"></p>
@@ -170,7 +171,7 @@
         <p id="sintonia-esito" role="status"></p>
         <button id="sintonia-altra" class="btn pic" type="button">Cambiar pregunta</button>
       </div>
-      <div class="dado-affetto">
+      <div class="gioco-coppia dado-affetto">
         <h3 class="serif">Il dado delle coccole</h3>
         <p>Un gesto piccolo, da fare solo se va a entrambi. Potete sempre scegliere un'altra idea.</p>
         <span id="dado-faccia" class="dado-faccia" aria-hidden="true">♡</span>
@@ -199,12 +200,12 @@
 <script>
 // ====== DA PERSONALIZZARE ======
 const CONFIG = {
-  "bozza": true,
+  "bozza": false,
   "confermati": [],
   "lei": "Samantha ❤️‍🔥",
   "lui": "Mattia",
   "inizio": "2025-12-19T00:00:00",
-  "foto": "../foto.jpg",
+  "foto": "../foto/539.jpg",
   "centro": [
     46.062,
     13.235
@@ -212,33 +213,46 @@ const CONFIG = {
   "luoghi": [],
   "data": "19 dicembre 2025",
   "musica": "../musica.mp3",
-  "musicaTitolo": "La nostra canzone",
+  "musicaTitolo": "Vuelve — Anuel AA",
+  "spotifyTrack": "4ahIZE1DJMjXcbw2DbXn3l",
   "galleria": [
     {
-      "f": "../foto1.jpg",
-      "t": "Un momento nuestro"
+      "f": "../foto/393.jpg",
+      "t": "Nosotros",
+      "id": 393
     },
     {
-      "f": "../foto2.jpg",
-      "t": "Un momento nuestro"
+      "f": "../foto/539.jpg",
+      "t": "Nosotros",
+      "id": 539
     },
     {
-      "f": "../foto3.jpg",
-      "t": "Un momento nuestro"
+      "f": "../foto/481.jpg",
+      "t": "Nosotros",
+      "id": 481
     },
     {
-      "f": "../foto4.jpg",
-      "t": "Un momento nuestro"
+      "f": "../foto/388.jpg",
+      "t": "Nosotros",
+      "id": 388
     },
     {
-      "f": "../foto5.jpg",
-      "t": "Un momento nuestro"
+      "f": "../foto/448.jpg",
+      "t": "T?",
+      "id": 448
+    },
+    {
+      "f": "../foto/122.jpg",
+      "t": "Nosotros",
+      "id": 122
+    },
+    {
+      "f": "../foto/266.jpg",
+      "t": "Nosotros",
+      "id": 266
     }
   ],
-  "lettera": [
-    "La tua lettera per Samantha ❤️‍🔥 troverà posto qui.",
-    "Testo da scrivere con le tue parole."
-  ],
+  "lettera": [],
   "tappe": [
     {
       "d": "19 dicembre 2025",
@@ -246,16 +260,7 @@ const CONFIG = {
       "x": ""
     }
   ],
-  "vocali": [
-    {
-      "t": "Per te",
-      "f": "../vocale1.m4a"
-    },
-    {
-      "t": "Per quando sei triste",
-      "f": "../vocale2.m4a"
-    }
-  ],
+  "vocali": [],
   "quiz": {
     "domanda": "Una pregunta sobre nuestra historia",
     "opzioni": [
@@ -300,6 +305,61 @@ const CONFIG = {
     "Baile": "¿Te invito a bailar?",
     "Helado": "¿Te invito a tomar un helado?"
   },
+  "fotoGiochi": [
+    {
+      "f": "../foto/85.jpg",
+      "t": "Foto 1",
+      "id": 85
+    },
+    {
+      "f": "../foto/138.jpg",
+      "t": "Foto 2",
+      "id": 138
+    },
+    {
+      "f": "../foto/351.jpg",
+      "t": "Foto 3",
+      "id": 351
+    },
+    {
+      "f": "../foto/363.jpg",
+      "t": "Foto 4",
+      "id": 363
+    },
+    {
+      "f": "../foto/369.jpg",
+      "t": "Foto 5",
+      "id": 369
+    },
+    {
+      "f": "../foto/402.jpg",
+      "t": "Foto 6",
+      "id": 402
+    },
+    {
+      "f": "../foto/404.jpg",
+      "t": "Foto 7",
+      "id": 404
+    },
+    {
+      "f": "../foto/507.jpg",
+      "t": "Foto 8",
+      "id": 507
+    },
+    {
+      "f": "../foto/515.jpg",
+      "t": "Foto 9",
+      "id": 515
+    },
+    {
+      "f": "../foto/525.jpg",
+      "t": "Foto 10",
+      "id": 525
+    }
+  ],
+  "ricordiQuiz": [],
+  "veritaQuiz": [],
+  "dateQuiz": [],
   "anno": 2026
 };
 // ================================
@@ -404,7 +464,7 @@ aggiorna();
 setInterval(aggiorna, 1000);
 
 // mappa
-if (window.L) {
+if (window.L && !$('#s-mappa').hidden) {
   mappa = L.map('mappa', {scrollWheelZoom: false}).setView(CONFIG.centro, 14);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {attribution: '© OpenStreetMap · © CARTO'}).addTo(mappa);
   const ico = L.divIcon({className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 22]});
@@ -505,21 +565,38 @@ function coriandoli(n) {
   $('#hero-coppia').textContent = CONFIG.lei.replace(/\s*❤️‍🔥/, '') + ' & ' + CONFIG.lui + ' ❤️‍🔥';
   $('#hero-data').textContent = CONFIG.data;
   const cop = new Image(); cop.alt = '';
-  cop.onload = () => { $('#copertina-vuoto').remove(); $('#copertina').prepend(cop); };
+  cop.onload = () => { $('#copertina-vuoto')?.remove(); $('#copertina-foto').prepend(cop); };
   cop.src = CONFIG.foto;
 
   // musica: compare solo se il file esiste
   const mus = new Audio(); mus.loop = true; mus.preload = 'metadata';
+  const spotifyAttivo = typeof CONFIG.spotifyTrack === 'string' && /^[A-Za-z0-9]{22}$/.test(CONFIG.spotifyTrack);
   const bt = $('#suona');
   const aiutoMusica = document.createElement('p'); aiutoMusica.hidden = true; aiutoMusica.className = 'messaggio-stato'; aiutoMusica.setAttribute('aria-live','polite'); aiutoMusica.textContent = 'Tocca ▶ per ascoltare la nostra canzone.';
   $('#musica').after(aiutoMusica);
   const indicaPlay = () => { aiutoMusica.hidden = false; };
   mus.addEventListener('canplay', () => { $('#musica').classList.add('pronta'); $('#musica-titolo').textContent = CONFIG.musicaTitolo; }, {once: true});
-  mus.src = CONFIG.musica;
+  if (!spotifyAttivo) mus.src = CONFIG.musica;
   const stato = () => { bt.textContent = mus.paused ? '▶' : '❚❚'; bt.setAttribute('aria-label', mus.paused ? 'Riproduci la musica' : 'Metti in pausa la musica'); };
   bt.onclick = () => { mus.paused ? mus.play().catch(indicaPlay) : mus.pause(); };
   mus.onplay = () => { aiutoMusica.hidden = true; stato(); }; mus.onpause = stato;
   window.avviaMusica = () => { if ($('#musica').classList.contains('pronta')) mus.play().catch(indicaPlay); };
+  if (spotifyAttivo) {
+    const player = $('#musica');
+    player.replaceChildren(); player.classList.add('spotify', 'pronta');
+    const titolo = document.createElement('p'); titolo.className = 'eti'; titolo.textContent = 'La nostra canzone · Vuelve — Anuel AA';
+    const iframe = document.createElement('iframe');
+    iframe.title = 'Vuelve di Anuel AA — player Spotify';
+    iframe.src = 'https://open.spotify.com/embed/track/' + CONFIG.spotifyTrack;
+    iframe.width = '100%'; iframe.height = '152'; iframe.loading = 'lazy';
+    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    iframe.allowFullscreen = true;
+    const link = document.createElement('a'); link.href = 'https://open.spotify.com/track/' + CONFIG.spotifyTrack;
+    link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Apri Vuelve su Spotify';
+    player.append(titolo, iframe, link);
+    // L'embed ha il proprio Play: non promette autoplay o la durata del brano disponibile.
+    window.avviaMusica = () => {};
+  }
 
   // galleria a scorrimento
   const gal = $('#galleria'), pun = $('#puntini');
@@ -604,6 +681,6 @@ function coriandoli(n) {
 })();
 </script>
 
-<script src="../giochi.js?v=20261204c"></script>
+<script src="../giochi.js?v=20261206b"></script>
 </body>
 </html>

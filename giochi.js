@@ -1,10 +1,12 @@
-// Piccoli giochi senza foto o ricordi inventati. Nessun dato viene inviato.
+// Foto scelte da Mattia e giochi locali. Nessun dato viene inviato.
 (() => {
   'use strict';
   const board = document.querySelector('#memory-carte');
   if (!board) return;
   const status = document.querySelector('#memory-stato');
   const symbols = [ ['❤️‍🔥', 'Cuore in fiamme'], ['🌙', 'Luna'], ['🌷', 'Fiore'], ['⭐', 'Stella'], ['🦋', 'Farfalla'], ['☀️', 'Sole'] ];
+  const photoPool = (CONFIG.fotoGiochi || []).filter(p => p.f && !CONFIG.galleria.some(g => g.f === p.f));
+  let photos = [];
   let open = [], pairs = 0, moves = 0, timer = null, locked = false;
   function shuffle(items) {
     for (let i = items.length - 1; i > 0; i--) {
@@ -14,15 +16,20 @@
     return items;
   }
   function cover(button) {
-    button.textContent = 'S & M'; button.classList.remove('scoperta');
+    const sigla = document.createElement('span'); sigla.className = 'memory-sigla';
+    sigla.textContent = 'S & M'; sigla.setAttribute('aria-hidden', 'true');
+    button.replaceChildren(sigla); button.classList.remove('scoperta');
     button.setAttribute('aria-label', `Carta ${Number(button.dataset.position) + 1}, coperta`);
     button.setAttribute('aria-pressed', 'false');
   }
   function choose(button) {
     if (locked || button.disabled || open.includes(button)) return;
     const [symbol, label] = symbols[Number(button.dataset.pair)];
-    button.textContent = symbol; button.classList.add('scoperta');
-    button.setAttribute('aria-label', label); button.setAttribute('aria-pressed', 'true');
+    button.textContent = symbol;
+    const photo = photos[Number(button.dataset.pair)];
+    if(photo){const image=new Image();image.src=photo.f;image.alt='';button.replaceChildren(image);}
+    button.classList.add('scoperta');
+    button.setAttribute('aria-label', photo ? photo.t : label); button.setAttribute('aria-pressed', 'true');
     open.push(button);
     if (open.length !== 2) return;
     moves++;
@@ -38,6 +45,7 @@
   }
   function start() {
     clearTimeout(timer); timer = null; open = []; pairs = 0; moves = 0; locked = false;
+    photos = photoPool.length >= 6 ? shuffle([...photoPool]).slice(0,6) : [];
     board.replaceChildren(); status.textContent = 'Trova le 6 coppie.';
     const deck = shuffle(symbols.flatMap((_, pair) => [pair, pair]));
     deck.forEach((pair, position) => {
@@ -171,4 +179,48 @@
     document.querySelector('#dado-esito').textContent = gestures[gesture][1];
     document.querySelector('#dado-lancia').textContent = 'Un’altra idea';
   });
+})();
+
+// I tre giochi personali compaiono solo con domande e risposte confermate.
+// Le date EXIF e le foto, da sole, non costituiscono una risposta.
+(() => {
+  'use strict';
+  const host = document.querySelector('#s-altri-giochi .giochi-coppia');
+  if (!host) return;
+  const safePhoto = q => typeof q.f === 'string' && q.f && !(CONFIG.galleria || []).some(g => g.f === q.f);
+  const choicesValid = q => Array.isArray(q.opzioni) && q.opzioni.length >= 2 && q.opzioni.every(v=>typeof v==='string' && v.trim()) && new Set(q.opzioni).size===q.opzioni.length && Number.isInteger(q.corretta) && q.corretta>=0 && q.corretta<q.opzioni.length;
+  const realDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+  const confirmed = items => (Array.isArray(items)?items:[]).filter(q => q && q.confermato===true);
+  const groups = [
+    {key:'ricordiQuiz',id:'gioco-ricordo',title:'Indovina il ricordo',items:confirmed(CONFIG.ricordiQuiz).filter(q=>safePhoto(q)&&q.domanda&&choicesValid(q))},
+    {key:'veritaQuiz',id:'gioco-verita',title:'Vero o falso, noi due',items:confirmed(CONFIG.veritaQuiz).filter(q=>typeof q.domanda==='string'&&q.domanda.trim()&&typeof q.vero==='boolean').map(q=>({...q,opzioni:['Vero','Falso'],corretta:q.vero?0:1}))},
+    {key:'dateQuiz',id:'gioco-fotodata',title:'Abbina la foto alla data',items:confirmed(CONFIG.dateQuiz).filter(q=>safePhoto(q)&&choicesValid(q)&&q.opzioni.every(realDate)).map(q=>({...q,domanda:'Quando abbiamo scattato questa foto?',opzioni:q.opzioni.map(d=>new Intl.DateTimeFormat('it-IT',{dateStyle:'long',timeZone:'UTC'}).format(new Date(d)))}))}
+  ];
+  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+  for(const group of groups){
+    if(!group.items.length)continue;
+    const card=make('div','gioco-personale');card.id=group.id;
+    const title=make('h3','serif',group.title),progress=make('p'),question=make('p','serif'),photo=make('img','foto-ricordo'),options=make('div','opzioni'),result=make('p');
+    result.setAttribute('role','status');photo.alt='La foto del nostro ricordo';
+    const again=make('button','btn pic','Ricomincia');again.type='button';again.hidden=true;
+    card.append(title,progress,photo,question,options,result,again);host.append(card);
+    let index=0,score=0,locked=false,timer=null;
+    function render(){
+      locked=false;const item=group.items[index];progress.textContent=`${index+1} di ${group.items.length}`;
+      question.textContent=item.domanda;photo.hidden=!item.f;if(item.f)photo.src=item.f;
+      result.textContent='';options.replaceChildren();
+      item.opzioni.forEach((text,i)=>{
+        const button=make('button','btn pic',text);button.type='button';
+        button.onclick=()=>{
+          if(locked)return;locked=true;
+          const right=i===item.corretta;if(right)score++;
+          result.textContent=right?'Esatto! ❤️‍🔥':`Il nostro ricordo: ${item.opzioni[item.corretta]}.`;
+          [...options.children].forEach(b=>b.disabled=true);
+          if(index+1===group.items.length){result.textContent+=` ${score} su ${group.items.length}.`;again.hidden=false;}
+          else timer=setTimeout(()=>{index++;render();},2200);
+        };options.append(button);
+      });
+    }
+    again.onclick=()=>{clearTimeout(timer);index=0;score=0;again.hidden=true;render();};render();
+  }
 })();
