@@ -57,7 +57,7 @@
   }
   document.querySelector('#memory-nuovo').addEventListener('click', start); start();
   const questions = [
-    '¿Qué pequeña cosa te hace sentir querido?',
+    '¿Qué pequeña cosa te hace sentir querida?',
     '¿Qué momento de este año te gustaría volver a vivir?',
     '¿Qué canción pondrías para bailar ahora?',
     '¿Qué te gustaría que hiciéramos más a menudo?',
@@ -68,7 +68,7 @@
     '¿Qué palabra elegirías para este año juntos?',
     '¿Qué te gustaría contarme que aún no te he preguntado?',
     '¿Qué pequeño gesto quieres regalarme hoy?',
-    '¿Qué te ilusiona de nuestro próximo capítulo?'
+    '¿Qué te gustaría que viviéramos juntos este próximo año?'
   ];
   let queue = shuffle(questions.slice(1));
   document.querySelector('#domanda-altra').addEventListener('click', () => {

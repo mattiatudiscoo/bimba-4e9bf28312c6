@@ -26,7 +26,7 @@
   <small>Tocca il cuore finché non si riempie. Poi si apre.</small>
 </div>
 
-<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-giochi">Giochiamo</a><a href="../anniversari.html">I nostri anni</a></div></nav>
+<nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es-419">Nosotros</a><a href="#s-galleria" lang="es-419">Recuerdos</a><a href="#s-giochi">Giochiamo</a><a href="../anniversari.html">I nostri anni</a></div></nav>
 <main id="album" inert>
   <section id="s-hero" lang="it">
     <p class="capitolo-anno">Il nostro primo anniversario · 2026</p>
@@ -37,7 +37,7 @@
     <div class="musica" id="musica"><div class="m-cop" id="m-cop" aria-hidden="true"></div><div class="m-corpo"><svg class="m-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5.2 8.6c4.4-1.3 9.4-.9 13.4 1.4M5.9 12.1c3.7-1 7.9-.7 11.3 1.3M6.5 15.4c3-.8 6.3-.5 9.1 1" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></svg><div class="tx"><small>La nostra canzone</small><span id="musica-titolo"></span><em id="musica-artista"></em></div><div class="m-barra" id="m-barra" role="progressbar" aria-label="Avanzamento della canzone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="m-prog"></i></div><div class="m-tempi"><span id="m-t1">0:00</span><span id="m-t2">0:00</span></div></div><button class="suona" id="suona" aria-label="Riproduci la musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></div>
   </section>
 
-  <section id="s-intro" lang="es">
+  <section id="s-intro" lang="es-419">
     <h1 class="nomi serif" id="nomi"></h1>
     <div class="polaroid"><div class="foto" id="foto"></div><div class="did serif">un momento nuestro</div></div>
     <div class="contatore">
@@ -47,7 +47,7 @@
     </div>
   </section>
 
-  <section id="s-galleria" lang="es">
+  <section id="s-galleria" lang="es-419">
     <div class="galleria-box">
       <div class="eti">Momentos que no se borran</div>
       <h2 class="serif">Nuestros momentos</h2>
@@ -76,7 +76,7 @@
     </div>
   </section>
 
-  <section id="s-lista" lang="es">
+  <section id="s-lista" lang="es-419">
     <div class="carta">
       <div class="eti">Cosas que quiero hacer contigo</div>
       <h2 class="serif">Nuestra lista</h2>
@@ -92,7 +92,7 @@
     <div id="vali"></div>
   </section>
 
-  <section id="s-ruota" lang="es">
+  <section id="s-ruota" lang="es-419">
     <div class="carta ruota-box">
       <div class="eti">Para ti</div>
       <h2 class="serif">La ruleta tiene una pregunta</h2>
@@ -113,7 +113,7 @@
     </div>
   </section>
 
-  <section id="s-quiz" lang="es">
+  <section id="s-quiz" lang="es-419">
     <div class="carta quiz-box">
       <div class="eti">Para ti</div>
       <h2 class="serif" id="quiz-domanda"></h2>
@@ -131,10 +131,10 @@
       <p id="memory-stato" role="status">Trova le 6 coppie.</p>
       <div id="memory-carte" class="memory-carte" aria-label="Carte da abbinare"></div>
       </div>
-      <div class="gioco-coppia domanda-insieme" lang="es">
+      <div class="gioco-coppia domanda-insieme" lang="es-419">
         <h3 class="serif">Una pregunta para los dos</h3>
         <p>Una pregunta cada vez. Contestamos los dos.</p>
-        <p id="domanda-coppia" class="serif" aria-live="polite">¿Qué pequeña cosa te hace sentir querido?</p>
+        <p id="domanda-coppia" class="serif" aria-live="polite">¿Qué pequeña cosa te hace sentir querida?</p>
         <button id="domanda-altra" class="btn" type="button">Otra pregunta</button>
       </div>
       <div class="gioco-coppia data-cuore">
@@ -156,7 +156,7 @@
         <div id="tris-caselle" class="tris-caselle" aria-label="Tris per due"></div>
         <button id="tris-nuovo" class="btn pic" type="button">Nuova partita</button>
       </div>
-      <div class="gioco-coppia sintonia" lang="es">
+      <div class="gioco-coppia sintonia" lang="es-419">
         <h3 class="serif">¿Estamos en sintonía?</h3>
         <p>Elige tú primero, sin que yo vea. Luego me toca a mí y vemos si pensamos igual.</p>
         <p id="sintonia-domanda" class="serif"></p>
@@ -189,7 +189,7 @@
 
   <div class="chiusura">
     <div class="serif" id="firma" lang="it"></div>
-    <p lang="es">Esta página guarda nuestros recuerdos para siempre.</p>
+    <p lang="es-419">Esta página guarda nuestros recuerdos para siempre.</p>
   </div>
 </main>
 
@@ -244,7 +244,25 @@ const CONFIG = {
       "id": 266
     }
   ],
-  "lettera": [],
+  "lettera": [
+    "Bimba, amore mio,",
+    "sto cercando di scriverti questa lettera e mi rendo conto che, anche se ti dico «ti amo» tante volte al giorno, spiegarti quanto ti amo è un'altra cosa. Ci sono cose che penso e che a voce non riesco mai a dirti come vorrei. Quindi ci provo qui.",
+    "Ho capito che eri la donna giusta quando mi sono accorto di come sto con te. Mi sento amato, mi sento a casa, protetto e sereno. E poi quando ho capito che più di due giorni lontano da te non ci riesco a stare: mi manca il tuo calore, mi viene voglia di averti vicino quasi ogni giorno. Contigo me siento en casa, mi amor. Y eso para mí significa muchísimo.",
+    "Quando ti vedo arrivare dopo qualche giorno, penso sempre: «Ma quanto cazzo è bella?». E subito dopo penso a quanto sono fortunato ad averti nella mia vita. Mi viene voglia di baciarti, di stringerti e di fare l'amore con te. Sì, anche questo volevo scrivertelo, perché mi piaci da impazzire e non vedo perché dovrei far finta di niente proprio nella lettera per te.",
+    "Mi ricordo quella serata al cinema e quell'intimità che prima non avevamo mai avuto. L'abbiamo sentito tutti e due, come se si fosse sbloccato qualcosa. E mi ricordo anche quella notte in cui avevamo bevuto un po', quando abbiamo fatto l'amore in un modo diverso dalle altre volte. Sono momenti nostri che mi sono rimasti dentro, e mi piace pensare che li abbiamo vissuti insieme.",
+    "Poi ci sono tutte quelle cose tue che magari tu nemmeno immagini quanto mi piacciano. Le facce buffe quando ti faccio le foto, soprattutto quella faccia che fai quando ti accorgi che ti sto fotografando. Ti giuro, per me sei la cosa più bella del mondo. E quando fai qualcosa che mi fa ridere e te la prendi perché pensi che ti stia prendendo in giro, vorrei che capissi che mi piaci proprio quando sei così. Non sto ridendo di te.",
+    "Mi piace la tua risata quando non riesci a trattenerti, perché alla fine fai ridere anche me. E certe volte non riusciamo nemmeno a litigare seriamente: ci viene da ridere a tutti e due. Non so come facciamo a tornare a ridere e scherzare ogni volta, ma sono contento che troviamo il modo di farlo.",
+    "Grazie per esserci stata quando stavo male, quando c'erano problemi con mia mamma e con mio padre, quando non sapevo cosa fare. A volte hai cercato di tirarmi su, altre mi hai detto la verità per farmi capire le cose. Mi hai supportato, sopportato e mi sei stata accanto. Potrei continuare per ore a dirti quante volte mi sono sentito fortunato ad averti.",
+    "Quando ti guardo mi viene voglia di proteggerti, di prendermi cura di te, e vederti felice fa stare bene anche me. Mi piace quando usciamo a mangiare e siamo contenti tutti e due. Mi basta guardarti e vedere che stai bene per essere felice anch'io.",
+    "In quest'anno ti ho vista aprirti di più, raccontarmi più cose, sentirti più libera di essere te stessa. Ci sono cose su cui stiamo lavorando tutti e due, anche quando ci facciamo arrabbiare. Voglio che continuiamo a migliorare insieme e che diventiamo sempre più una squadra. Quiero que sigamos aprendiendo a cuidarnos, tú y yo.",
+    "Ho ancora tutti quei posti da farti vedere che ti ho promesso. Appena fa un po' più caldo e c'è il sole ti porto a Trieste, e ti porto anche a mangiare quella carbonara. Poi, appena potrò, ci saranno gli altri posti. Intanto queste promesse me le ricordo.",
+    "E c'è una cosa che faccio fatica a dirti tutta a voce: quanto tengo a te e quanto ho paura di perderti. Quanto sono grato di averti e quanto vorrei un futuro con te. Vorrei sposarti, avere dei figli con te e invecchiare insieme, averti accanto fino alla fine. Quando penso a queste cose, sei tu la persona che voglio con me.",
+    "Te amo muchísimo, mi amor. Me encanta verte feliz y quiero seguir compartiendo mi vida contigo.",
+    "Buon primo anniversario, amore mio.",
+    "Ti amo con la mia vita,",
+    "Mattia ❤️‍🔥",
+    "Le sorprese non sono ancora finite."
+  ],
   "tappe": [
     {
       "d": "19 dicembre 2025",
@@ -375,7 +393,7 @@ daConfermare.forEach(id => {
   if (CONFIG.confermati.includes(id)) return;
   if (!CONFIG.bozza) { sezione.hidden = true; return; }
   const avviso = document.createElement('p'); avviso.className = 'esempio';
-  avviso.textContent = sezione.lang === 'es' ? 'Ejemplo por personalizar. Contenido no confirmado.' : 'Esempio da personalizzare. Contenuto non confermato.';
+  avviso.textContent = sezione.lang.startsWith('es') ? 'Ejemplo por personalizar. Contenido no confirmado.' : 'Esempio da personalizzare. Contenuto non confermato.';
   sezione.prepend(avviso);
 });
 // Evita ancore a sezioni escluse nella versione di consegna.
@@ -389,7 +407,7 @@ $('#nomi').textContent = CONFIG.lei.replace(/\s*❤️‍🔥/, '') + ' & ' + CO
 $('#firma').textContent = 'Ti amo con la mia vita,\n' + CONFIG.lui + ' ❤️‍🔥';
 
 // foto, con un cuore al suo posto se manca il file
-$('#foto').innerHTML = '<span class="foto-riserva" lang="es">Nosotros</span>';
+$('#foto').innerHTML = '<span class="foto-riserva" lang="es-419">Nosotros</span>';
 const img = new Image();
 img.alt = 'Samantha e Mattia ❤️‍🔥';
 img.onload = () => { $('#foto').innerHTML = ''; $('#foto').appendChild(img); };
