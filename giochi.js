@@ -37,9 +37,10 @@
       pairs++;
       open.forEach(card => { card.disabled = true; card.classList.add('trovata'); });
       open = [];
-      status.textContent = pairs === symbols.length ? `Tutte le metà si sono ritrovate. ${moves} tentativi, un piccolo noi.` : `${pairs} coppie su ${symbols.length} · ${moves} tentativi`;
+      status.textContent = pairs === symbols.length ? `Hai trovato tutte le metà in ${moves} tentativi! 🎉` : `${pairs} coppie su ${symbols.length} · ${moves} tentativi`;
+      if (pairs === symbols.length) window.festeggia();
     } else {
-      locked = true; status.textContent = `Non sono ancora una coppia. ${moves} tentativi.`;
+      locked = true; status.textContent = `Niente, riprova. ${moves} tentativi.`;
       timer = setTimeout(() => { open.forEach(cover); open = []; locked = false; timer = null; }, 900);
     }
   }
@@ -80,8 +81,9 @@
     const value = id => Number(document.querySelector(id).value);
     const correct = value('#data-giorno') === 19 && value('#data-mese') === 12 && value('#data-anno') === 2025;
     document.querySelector('#data-esito').textContent = correct
-      ? '19 dicembre 2025. Il nostro primo capitolo. Un altro capitolo, ancora noi. ❤️‍🔥'
-      : 'Riproviamo insieme? Il nostro capitolo è iniziato nel dicembre 2025.';
+      ? 'Brava, te la ricordi! 19 dicembre 2025 ❤️‍🔥'
+      : 'No bimba, sbagliato. Riprova 😏';
+    if (correct) window.festeggia();
   });
   // Tris locale a due: nessun punteggio o risposta lascia il telefono.
   const tris = document.querySelector('#tris-caselle');
@@ -100,10 +102,11 @@
         button.setAttribute('aria-label', `Riga ${Math.floor(i/3)+1}, colonna ${i%3+1}, ${turn === '♥' ? 'cuore' : 'stella'}`);
         const winner = wins.find(line => line.every(index => cells[index] === turn));
         if (winner) {
-          ended = true; trisStatus.textContent = turn === '♥' ? 'Hanno vinto i cuori! Un sorriso alle stelle.' : 'Hanno vinto le stelle! Un sorriso ai cuori.';
+          ended = true; trisStatus.textContent = turn === '♥' ? 'Hai vinto tu! 🎉' : 'Stavolta ho vinto io 😏';
           winner.forEach(index => tris.children[index].classList.add('vincente'));
+          window.festeggia();
         } else if (cells.every(Boolean)) {
-          ended = true; trisStatus.textContent = 'Parità: abbiamo vinto cinque minuti insieme.';
+          ended = true; trisStatus.textContent = 'Pareggio. Rivincita?';
         } else {
           turn = turn === '♥' ? '★' : '♥'; trisStatus.textContent = turn === '♥' ? 'Tocca ai cuori ♥' : 'Tocca alle stelle ★';
         }
@@ -136,9 +139,9 @@
         if (phase !== 0 && phase !== 2) return;
         choices.push(label); choiceBoard.replaceChildren();
         if (phase === 0) {
-          phase = 1; roundStatus.textContent = 'Primera respuesta guardada para esta ronda. Pasa el teléfono sin decirla.'; pass.hidden = false; pass.focus();
+          phase = 1; roundStatus.textContent = 'Listo. Pásame el teléfono sin decir nada.'; pass.hidden = false; pass.focus();
         } else {
-          phase = 3; roundStatus.textContent = 'Ya habéis elegido los dos. Descubridlo juntos.'; reveal.hidden = false; reveal.focus();
+          phase = 3; roundStatus.textContent = 'Ya elegimos los dos. ¿Lo vemos?'; reveal.hidden = false; reveal.focus();
         }
       });
       choiceBoard.appendChild(button);
@@ -148,36 +151,36 @@
     round = (round + 1) % rounds.length; phase = 0; choices = [];
     pass.hidden = true; reveal.hidden = true; result.textContent = '';
     document.querySelector('#sintonia-domanda').textContent = rounds[round][0];
-    roundStatus.textContent = 'Primera persona: elige sin decir tu respuesta.';
+    roundStatus.textContent = 'Elige tú primero, sin decirme nada.';
     next.textContent = 'Cambiar pregunta'; options();
   }
   pass.addEventListener('click', () => {
     if (phase !== 1) return;
-    phase = 2; pass.hidden = true; roundStatus.textContent = 'Segunda persona: ahora elige tú.'; options(); choiceBoard.firstElementChild.focus();
+    phase = 2; pass.hidden = true; roundStatus.textContent = 'Ahora me toca a mí.'; options(); choiceBoard.firstElementChild.focus();
   });
   reveal.addEventListener('click', () => {
     if (phase !== 3) return;
-    phase = 4; reveal.hidden = true; roundStatus.textContent = 'Vuestras respuestas';
-    result.textContent = `Primera persona: ${choices[0]}. Segunda persona: ${choices[1]}. ` +
-      (choices[0] === choices[1] ? '¡En sintonía! ¿Qué os gusta de ese plan?' : 'Dos ideas distintas. ¿Qué os gusta de cada una?');
+    phase = 4; reveal.hidden = true; roundStatus.textContent = 'Nuestras respuestas';
+    result.textContent = `Tú: ${choices[0]}. Yo: ${choices[1]}. ` +
+      (choices[0] === choices[1] ? '¡Pensamos igual! 😍' : 'No coincidimos… ya lo hablamos 😏');
     next.textContent = 'Otra ronda'; next.focus();
   });
   next.addEventListener('click', newRound); newRound();
 
   const gestures = shuffle([
-    ['♡', 'Ditevi una piccola cosa che apprezzate l’uno dell’altra.'],
-    ['♪', 'Scegliete una canzone e ascoltatene un pezzetto insieme.'],
-    ['✉', 'Scrivetevi una frase gentile e leggetela nello stesso momento.'],
-    ['☀', 'Raccontatevi una cosa bella della giornata, anche piccolissima.'],
-    ['☺', 'Fate a turno la vostra faccia più buffa. Vince chi ride per primo.'],
-    ['♥', 'Se vi va, abbracciatevi. Da lontano, mandatevi un abbraccio a voce.']
+    ['♡', 'Dimmi una cosa che ti piace di me. Poi tocca a me.'],
+    ['♪', 'Scegli una canzone e ascoltiamola insieme.'],
+    ['✉', 'Scriviamoci una frase sul telefono e leggiamola nello stesso momento.'],
+    ['☀', 'Raccontami la cosa più bella della tua giornata.'],
+    ['☺', 'Gara di facce buffe. Perde chi ride per primo.'],
+    ['♥', 'Abbracciami. Adesso.']
   ]);
   let gesture = -1;
   document.querySelector('#dado-lancia').addEventListener('click', () => {
     gesture = (gesture + 1) % gestures.length;
     document.querySelector('#dado-faccia').textContent = gestures[gesture][0];
     document.querySelector('#dado-esito').textContent = gestures[gesture][1];
-    document.querySelector('#dado-lancia').textContent = 'Un’altra idea';
+    document.querySelector('#dado-lancia').textContent = 'Rilancia';
   });
 })();
 
@@ -213,7 +216,7 @@
         const button=make('button','btn pic',text);button.type='button';
         button.onclick=()=>{
           if(locked)return;locked=true;
-          const right=i===item.corretta;if(right)score++;
+          const right=i===item.corretta;if(right){score++;window.festeggia();}
           result.textContent=right?'Esatto! ❤️‍🔥':`Il nostro ricordo: ${item.opzioni[item.corretta]}.`;
           [...options.children].forEach(b=>b.disabled=true);
           if(index+1===group.items.length){result.textContent+=` ${score} su ${group.items.length}.`;again.hidden=false;}

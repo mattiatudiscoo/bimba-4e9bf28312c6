@@ -7,7 +7,9 @@
 <meta name="description" content="L'album di Samantha e Mattia ❤️‍🔥. Ricordi, parole e cose da vivere insieme, dal 19 dicembre 2025.">
 <title>Il nostro primo anniversario · Samantha e Mattia ❤️‍🔥 · 2026</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../album.css?v=20261217foto">
+<link rel="icon" type="image/png" href="../favicon.png?v=20261217">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261217">
+<link rel="stylesheet" href="../album.css?v=20261217sera">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -21,7 +23,7 @@
   </button>
   <div id="cuore-progresso" role="progressbar" aria-label="Battiti del cuore" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="cuore-conto" aria-live="polite">0 di 8 battiti</span></div>
   <button class="btn" id="apri" type="button">Aggiungi un battito</button>
-  <small>Un tocco alla volta, riempi il cuore per aprire il tuo regalo.</small>
+  <small>Tocca il cuore finché non si riempie. Poi si apre.</small>
 </div>
 
 <nav class="album-nav" aria-label="Il nostro album"><a class="monogramma" href="#s-hero">S & M</a><div><a href="#s-intro" lang="es">Nosotros</a><a href="#s-galleria" lang="es">Recuerdos</a><a href="#s-giochi">Giochiamo</a><a href="../anniversari.html">I nostri anni</a></div></nav>
@@ -54,13 +56,7 @@
     </div>
   </section>
 
-  <section id="s-lettera" lang="it">
-    <div class="lettera-carta">
-      <div class="eti">Una lettera per te</div>
-      <h2 class="serif">Quello che non so dirti a voce</h2>
-      <div id="testo-lettera"></div>
-    </div>
-  </section>
+  <section id="s-banner" aria-label="Samantha in macchina"><img id="foto-banner" width="1600" height="1200" loading="lazy" alt="Samantha in macchina" /></section>
 
   <section id="s-tappe" lang="it">
     <div class="carta">
@@ -128,8 +124,8 @@
 
   <section id="s-giochi" lang="it">
     <div class="carta giochi-coppia">
-      <h2 class="serif">Un piccolo gioco, noi due</h2>
-      <p>Un cuore da ritrovare, una domanda da farci. Senza fretta.</p>
+      <h2 class="serif">Giochiamo un po'</h2>
+      <p>Ho preparato qualche gioco per noi due. Vediamo chi vince.</p>
       <div class="gioco-coppia gioco-memory">
       <div class="memory-titolo"><h3 class="serif">Trova la tua metà</h3><button class="btn pic" id="memory-nuovo" type="button">Mescola le carte</button></div>
       <p id="memory-stato" role="status">Trova le 6 coppie.</p>
@@ -137,14 +133,14 @@
       </div>
       <div class="gioco-coppia domanda-insieme" lang="es">
         <h3 class="serif">Una pregunta para los dos</h3>
-        <p>Responded por turnos. No hay respuestas correctas, solo ganas de escucharos.</p>
+        <p>Una pregunta cada vez. Contestamos los dos.</p>
         <p id="domanda-coppia" class="serif" aria-live="polite">¿Qué pequeña cosa te hace sentir querido?</p>
         <button id="domanda-altra" class="btn" type="button">Otra pregunta</button>
       </div>
       <div class="gioco-coppia data-cuore">
         <h3 class="serif">La data del nostro inizio</h3>
-        <p>Tre numeri, un piccolo capitolo da aprire.</p>
-        <form id="data-gioco"><label>Giorno<input id="data-giorno" type="number" min="1" max="31" required inputmode="numeric"></label><label>Mese<input id="data-mese" type="number" min="1" max="12" required inputmode="numeric"></label><label>Anno<input id="data-anno" type="number" min="2000" max="2100" required inputmode="numeric"></label><button class="btn" type="submit">Apri il ricordo</button></form>
+        <p>Te la ricordi? Scrivila qui.</p>
+        <form id="data-gioco"><label>Giorno<input id="data-giorno" type="number" min="1" max="31" required inputmode="numeric"></label><label>Mese<input id="data-mese" type="number" min="1" max="12" required inputmode="numeric"></label><label>Anno<input id="data-anno" type="number" min="2000" max="2100" required inputmode="numeric"></label><button class="btn" type="submit">Vediamo</button></form>
         <p id="data-esito" role="status"></p>
       </div>
     </div>
@@ -152,43 +148,44 @@
 
   <section id="s-altri-giochi" lang="it">
     <div class="carta giochi-coppia">
-      <h2 class="serif">Ancora cinque minuti insieme?</h2>
+      <h2 class="serif">Ancora un paio di giochi</h2>
       <div class="gioco-coppia gioco-tris">
         <h3 class="serif">Cuori contro stelle</h3>
-        <p>Un tris per due: passatevi il telefono e provate a fare una fila.</p>
+        <p>Il classico tris. Tu sei i cuori, io le stelle. Ci passiamo il telefono.</p>
         <p id="tris-stato" role="status">Cominciano i cuori ♥</p>
         <div id="tris-caselle" class="tris-caselle" aria-label="Tris per due"></div>
         <button id="tris-nuovo" class="btn pic" type="button">Nuova partita</button>
       </div>
       <div class="gioco-coppia sintonia" lang="es">
         <h3 class="serif">¿Estamos en sintonía?</h3>
-        <p>Elegid sin mirar la respuesta del otro. Después, descubrid si habéis pensado lo mismo. No hay un resultado mejor: es una excusa para conoceros.</p>
+        <p>Elige tú primero, sin que yo vea. Luego me toca a mí y vemos si pensamos igual.</p>
         <p id="sintonia-domanda" class="serif"></p>
         <p id="sintonia-turno" role="status"></p>
         <div id="sintonia-opzioni" class="opzioni"></div>
-        <button id="sintonia-passa" class="btn" type="button" hidden>Pasa el teléfono</button>
-        <button id="sintonia-rivela" class="btn" type="button" hidden>Descubrir nuestras respuestas</button>
+        <button id="sintonia-passa" class="btn" type="button" hidden>Pásame el teléfono</button>
+        <button id="sintonia-rivela" class="btn" type="button" hidden>Ver respuestas</button>
         <p id="sintonia-esito" role="status"></p>
         <button id="sintonia-altra" class="btn pic" type="button">Cambiar pregunta</button>
       </div>
       <div class="gioco-coppia dado-affetto">
         <h3 class="serif">Il dado delle coccole</h3>
-        <p>Un gesto piccolo, da fare solo se va a entrambi. Potete sempre scegliere un'altra idea.</p>
+        <p>Lancia il dado e fai quello che esce. Se non ti piace, rilancia.</p>
         <span id="dado-faccia" class="dado-faccia" aria-hidden="true">♡</span>
-        <p id="dado-esito" role="status">A chi tocca il prossimo sorriso?</p>
+        <p id="dado-esito" role="status">Cosa esce?</p>
         <button id="dado-lancia" class="btn" type="button">Lancia il dado</button>
       </div>
     </div>
   </section>
 
-  <section id="s-sorpresa" lang="it">
-    <div class="carta sorpresa-box">
-      <div class="cuore" aria-hidden="true">♥</div>
-      <h2 class="serif">Un'ultima sorpresa</h2>
-      <button class="btn" id="scopri" style="margin-top:16px">Scopri la sorpresa</button>
-      <div class="rivela" id="rivela" aria-live="polite"><h3 class="serif" id="sorpresa-titolo"></h3><p id="sorpresa-testo"></p></div>
+  <section id="s-lettera" lang="it">
+    <div class="lettera-carta">
+      <div class="eti">Il nostro primo anniversario</div>
+      <h2 class="serif">La mia lettera</h2>
+      <div id="testo-lettera"></div>
     </div>
   </section>
+
+  <div id="sorpresa-spazio"></div>
 
   <div class="chiusura">
     <div class="serif" id="firma" lang="it"></div>
@@ -238,7 +235,7 @@ const CONFIG = {
     },
     {
       "f": "../foto/448.jpg",
-      "t": "T?",
+      "t": "Tú",
       "id": 448
     },
     {
@@ -360,13 +357,14 @@ const CONFIG = {
   "ricordiQuiz": [],
   "veritaQuiz": [],
   "dateQuiz": [],
+  "banner": "../foto/banner-388.jpg",
   "anno": 2026
 };
 // ================================
 const $ = s => document.querySelector(s);
 // Una bozza non attribuisce a Mattia parole, luoghi o promesse non confermati.
 document.documentElement.dataset.modalita = CONFIG.bozza ? 'bozza' : 'consegna';
-const daConfermare = ['s-lettera','s-mappa','s-lista','s-vali','s-ruota','s-quiz','s-sorpresa'];
+const daConfermare = ['s-lettera','s-mappa','s-lista','s-vali','s-ruota','s-quiz'];
 if (CONFIG.bozza) {
   const avviso = document.createElement('p');
   avviso.className = 'avviso-bozza';
@@ -378,6 +376,7 @@ if (CONFIG.bozza) {
 }
 daConfermare.forEach(id => {
   const sezione = document.getElementById(id);
+  if (id === 's-lettera') { sezione.hidden = !CONFIG.lettera.some(p => typeof p === 'string' && p.trim()); return; }
   if (CONFIG.confermati.includes(id)) return;
   if (!CONFIG.bozza) { sezione.hidden = true; return; }
   const avviso = document.createElement('p'); avviso.className = 'esempio';
@@ -392,10 +391,10 @@ const leggiStato = chiave => { try { const raw = localStorage.getItem(chiaveAnno
 const salvaStato = (chiave, valore) => { try { localStorage.setItem(chiaveAnno(chiave), JSON.stringify(valore)); } catch {} };
 $('#busta-nome').textContent = CONFIG.lei;
 $('#nomi').textContent = CONFIG.lei.replace(/\s*❤️‍🔥/, '') + ' & ' + CONFIG.lui + ' ❤️‍🔥';
-$('#firma').textContent = 'Con tutto il cuore, ' + CONFIG.lui;
+$('#firma').textContent = 'Ti amo con la mia vita,\n' + CONFIG.lui + ' ❤️‍🔥';
 
 // foto, con un cuore al suo posto se manca il file
-$('#foto').innerHTML = '<span class="foto-riserva" lang="es">Nuestro primer capítulo</span>';
+$('#foto').innerHTML = '<span class="foto-riserva" lang="es">Nosotros</span>';
 const img = new Image();
 img.alt = 'Samantha e Mattia ❤️‍🔥';
 img.onload = () => { $('#foto').innerHTML = ''; $('#foto').appendChild(img); };
@@ -673,14 +672,11 @@ function coriandoli(n) {
     $('#opzioni').appendChild(op);
   });
 
-  // sorpresa finale
-  $('#sorpresa-titolo').textContent = CONFIG.sorpresa.titolo;
-  $('#sorpresa-testo').textContent = CONFIG.sorpresa.testo;
-  $('#scopri').onclick = () => { $('#rivela').style.display = 'block'; $('#scopri').style.display = 'none'; coriandoli(80); $('#rivela').scrollIntoView({behavior: 'smooth', block: 'center'}); };
 
 })();
 </script>
 
-<script src="../giochi.js?v=20261206b"></script>
+<script src="../regalo.js?v=20261217sera"></script>
+<script src="../giochi.js?v=20261217sera"></script>
 </body>
 </html>
