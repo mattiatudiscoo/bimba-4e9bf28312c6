@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/png" href="../favicon.png?v=20261217">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261217">
-<link rel="stylesheet" href="../album.css?v=20261217musica">
+<link rel="stylesheet" href="../album.css?v=20261217player">
 </head>
 <body class="sigillata">
 <div id="petali"></div>
@@ -571,7 +571,8 @@ function coriandoli(n) {
   const indicaPlay = () => { aiutoMusica.hidden = false; };
   const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
   const [mTit, mArt] = String(CONFIG.musicaTitolo || '').split(' — ');
-  mus.addEventListener('canplay', () => { $('#musica').classList.add('pronta'); $('#musica-titolo').textContent = mTit; $('#musica-artista').textContent = mArt || ''; $('#m-cop').style.backgroundImage = 'url("' + CONFIG.foto + '")'; $('#m-t2').textContent = mmss(mus.duration); }, {once: true});
+  const mostra = () => { $('#musica').classList.add('pronta'); $('#musica-titolo').textContent = mTit; $('#musica-artista').textContent = mArt || ''; $('#m-cop').style.backgroundImage = 'url("' + CONFIG.foto + '")'; $('#m-t2').textContent = mmss(mus.duration); };
+  if (!spotifyAttivo) { mus.addEventListener('error', () => $('#musica').classList.remove('pronta')); mus.addEventListener('loadedmetadata', mostra); mus.addEventListener('canplay', mostra, {once: true}); if (CONFIG.musica) mostra(); }
   mus.addEventListener('timeupdate', () => { const p = mus.duration ? mus.currentTime / mus.duration * 100 : 0; $('#m-prog').style.width = p + '%'; $('#m-barra').setAttribute('aria-valuenow', Math.round(p)); $('#m-t1').textContent = mmss(mus.currentTime); });
   $('#m-barra').onclick = e => { if (!mus.duration) return; const r = e.currentTarget.getBoundingClientRect(); mus.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * mus.duration; };
   if (!spotifyAttivo) mus.src = CONFIG.musica;
@@ -691,7 +692,7 @@ function coriandoli(n) {
 })();
 </script>
 
-<script src="../regalo.js?v=20261217musica"></script>
-<script src="../giochi.js?v=20261217musica"></script>
+<script src="../regalo.js?v=20261217player"></script>
+<script src="../giochi.js?v=20261217player"></script>
 </body>
 </html>
